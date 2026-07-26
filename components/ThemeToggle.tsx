@@ -11,9 +11,24 @@ export function ThemeToggle() {
   useEffect(() => setMounted(true), []);
   const isDark = mounted && resolvedTheme === "dark";
 
+  const toggleTheme = () => {
+    const applyTheme = () => setTheme(isDark ? "light" : "dark");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const transitionDocument = document as Document & {
+      startViewTransition?: (callback: () => void) => void;
+    };
+
+    if (!prefersReducedMotion && transitionDocument.startViewTransition) {
+      transitionDocument.startViewTransition(applyTheme);
+      return;
+    }
+
+    applyTheme();
+  };
+
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={toggleTheme}
       className="theme-toggle"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
@@ -22,9 +37,9 @@ export function ThemeToggle() {
         {isDark ? "Switch to light mode" : "Switch to dark mode"}
       </span>
       {isDark ? (
-        <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
+        <Sun key="sun" className="w-[18px] h-[18px]" aria-hidden="true" />
       ) : (
-        <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+        <Moon key="moon" className="w-[18px] h-[18px]" aria-hidden="true" />
       )}
     </button>
   );

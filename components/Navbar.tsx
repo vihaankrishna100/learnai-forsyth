@@ -24,17 +24,12 @@ export function Navbar() {
   return (
     <header className="site-header">
       <nav className="site-nav" aria-label="Primary navigation">
-        <Link href="/" className="nav-brand" aria-label="LearnAI Forsyth home">
-          <span className="nav-lockup">
-            <Image
-              src="/logo-lockup.png"
-              alt="LearnAI"
-              width={142}
-              height={40}
-              priority
-            />
+        <Link href="/" className="nav-brand" aria-label="LearnAI home">
+          <span className="nav-emblem" aria-hidden="true">
+            <span className="nav-emblem-orbit" />
+            <Image src="/logo-mark.png" alt="" width={40} height={40} priority />
           </span>
-          <span className="nav-county">Forsyth</span>
+          <span className="nav-live-wordmark">Learn<span>AI</span></span>
         </Link>
 
         <div className="nav-links" aria-label="Main pages">
