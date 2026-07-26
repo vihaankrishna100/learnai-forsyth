@@ -4,9 +4,6 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const revealSelectors = [
-  ".inner-hero-copy",
-  ".inner-hero-visual",
-  ".article-hero .article-shell",
   ".inner-section-intro",
   ".path-card",
   ".people-card",

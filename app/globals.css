@@ -77,14 +77,14 @@ body {
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: .52s;
+  animation-duration: .34s;
   animation-timing-function: cubic-bezier(.22,1,.36,1);
 }
 ::view-transition-old(root) { animation-name: theme-fade-out; }
 ::view-transition-new(root) { animation-name: theme-fade-in; }
 
-@keyframes theme-fade-out { to { opacity: 0; transform: scale(.985); filter: blur(4px); } }
-@keyframes theme-fade-in { from { opacity: 0; transform: scale(1.015); filter: blur(4px); } }
+@keyframes theme-fade-out { to { opacity: 0; transform: scale(.995); } }
+@keyframes theme-fade-in { from { opacity: 0; transform: scale(1.005); } }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display, var(--font-jakarta, system-ui, sans-serif));
@@ -468,18 +468,42 @@ a:focus-visible, button:focus-visible {
 
 html.motion-ready .motion-reveal {
   opacity: 0;
-  filter: blur(7px);
-  transform: translate3d(0, 30px, 0) scale(.985);
+  transform: translate3d(0, 18px, 0) scale(.995);
   transition:
-    opacity .75s cubic-bezier(.22,1,.36,1) var(--motion-delay, 0ms),
-    transform .8s cubic-bezier(.22,1,.36,1) var(--motion-delay, 0ms),
-    filter .7s ease var(--motion-delay, 0ms);
-  will-change: opacity, transform, filter;
+    opacity .46s cubic-bezier(.22,1,.36,1) var(--motion-delay, 0ms),
+    transform .52s cubic-bezier(.22,1,.36,1) var(--motion-delay, 0ms);
+  will-change: opacity, transform;
 }
 html.motion-ready .motion-reveal.is-visible {
   opacity: 1;
-  filter: blur(0);
   transform: translate3d(0,0,0) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inner-hero-copy > *,
+  .article-hero .article-shell > * {
+    animation: page-top-copy-in .58s cubic-bezier(.22,1,.36,1) both;
+  }
+  .inner-hero-copy > :nth-child(1),
+  .article-hero .article-shell > :nth-child(1) { animation-delay: 20ms; }
+  .inner-hero-copy > :nth-child(2),
+  .article-hero .article-shell > :nth-child(2) { animation-delay: 85ms; }
+  .inner-hero-copy > :nth-child(3),
+  .article-hero .article-shell > :nth-child(3) { animation-delay: 155ms; }
+  .article-hero .article-shell > :nth-child(4) { animation-delay: 215ms; }
+  .article-hero .article-shell > :nth-child(5) { animation-delay: 270ms; }
+  .inner-hero-visual {
+    animation: page-top-visual-in .66s cubic-bezier(.22,1,.36,1) 120ms both;
+  }
+}
+
+@keyframes page-top-copy-in {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes page-top-visual-in {
+  from { opacity: 0; transform: translate3d(24px, 10px, 0) scale(.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 :where(a, button) svg { transition: transform .28s cubic-bezier(.22,1,.36,1); }
