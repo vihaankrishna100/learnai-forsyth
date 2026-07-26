@@ -1,119 +1,81 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/curriculum", label: "Curriculum" },
+  { href: "/about", label: "Our story" },
+  { href: "/curriculum", label: "Learn" },
+  { href: "/services", label: "Build" },
   { href: "/events", label: "Events" },
-  { href: "/blog", label: "Blog" },
-  { href: "/team", label: "Team" },
+  { href: "/blog", label: "Ideas" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => setOpen(false), [pathname]);
+
   return (
-    <nav
-      className="sticky top-0 z-50 backdrop-blur-xl border-b"
-      style={{ background: "rgba(6,6,15,0.88)", borderColor: "var(--border)" }}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <Image
-              src="/logo-mark.png"
-              alt="LearnAI logo"
-              width={32}
-              height={32}
-              priority
-              className="w-8 h-8 rounded-lg flex-shrink-0 bg-white"
-            />
-            <span
-              className="font-bold text-base tracking-tight"
-              style={{ color: "var(--foreground)", fontFamily: "var(--font-display)" }}
-            >
-              Learn<span className="brand-gradient-text">AI</span>
-              <span className="ml-1 text-sm font-medium" style={{ color: "var(--muted)" }}>
-                Forsyth
-              </span>
-            </span>
-          </Link>
+    <header className="site-header">
+      <nav className="site-nav" aria-label="Primary navigation">
+        <Link href="/" className="nav-brand" aria-label="LearnAI Forsyth home">
+          <span className="nav-mark">
+            <Image src="/logo-mark.png" alt="" width={38} height={38} priority />
+          </span>
+          <span className="nav-wordmark">
+            Learn<span>AI</span>
+            <small>Forsyth</small>
+          </span>
+        </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-0.5">
-            {navLinks.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-150"
-                  style={{
-                    color: active ? "var(--brand-purple)" : "var(--muted)",
-                    background: active ? "rgba(139,114,255,0.1)" : "transparent",
-                  }}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link href="/join" className="hidden md:inline-flex btn-primary py-2 px-4 text-sm">
-              Join the Team
-            </Link>
-            <button
-              className="md:hidden p-2 rounded-lg transition-colors link-muted"
-              onClick={() => setOpen(!open)}
-              aria-label={open ? "Close menu" : "Open menu"}
-            >
-              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div
-          className="md:hidden border-t px-4 py-4 space-y-1"
-          style={{ borderColor: "var(--border)", background: "var(--bg-alt)" }}
-        >
-          {[{ href: "/", label: "Home" }, ...navLinks, { href: "/join", label: "Join" }].map((link) => {
+        <div className="nav-links" aria-label="Main pages">
+          {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium transition-colors"
-                style={{
-                  color: active ? "var(--brand-purple)" : "var(--muted)",
-                  background: active ? "rgba(139,114,255,0.1)" : "transparent",
-                }}
-              >
+              <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined}>
                 {link.label}
               </Link>
             );
           })}
-          <Link
-            href="/events"
-            onClick={() => setOpen(false)}
-            className="block mt-3 btn-primary text-center text-sm"
-          >
-            Register Free
-          </Link>
         </div>
-      )}
-    </nav>
+
+        <div className="nav-actions">
+          <ThemeToggle />
+          <Link href="/join" className="nav-join">
+            Join us <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            className="nav-menu-button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-navigation" className={`mobile-nav ${open ? "is-open" : ""}`}>
+        {[{ href: "/", label: "Home" }, ...navLinks, { href: "/team", label: "Meet the team" }].map(
+          (link, index) => (
+            <Link key={`${link.href}-${index}`} href={link.href}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {link.label}
+            </Link>
+          ),
+        )}
+        <Link href="/join" className="btn-primary mobile-join">
+          Join the team <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </header>
   );
 }

@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Sora } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -18,22 +19,25 @@ const sora = Sora({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://learnai-forsyth.vercel.app"),
-  title: "LearnAI Forsyth — AI Education for Everyone",
+  title: {
+    default: "LearnAI Forsyth | AI belongs to everyone",
+    template: "%s | LearnAI Forsyth",
+  },
   description:
-    "Free AI education workshops for students and teachers, plus custom AI chatbots, dashboards, and automations built for Forsyth County businesses and nonprofits.",
+    "Free, student-led AI education and real-world projects for students, teachers, nonprofits, and neighbors across Forsyth County, Georgia.",
   openGraph: {
-    title: "LearnAI Forsyth — AI Education for Everyone",
+    title: "LearnAI Forsyth | AI belongs to everyone",
     description:
-      "Free AI workshops, plus custom AI tools built for Forsyth County businesses and nonprofits.",
-    images: ["/logo-full.png"],
+      "Learn it. Build it. Pass it on. Free, practical AI education made in Forsyth County.",
+    images: ["/brand/learn-ai-hero.png"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "LearnAI Forsyth — AI Education for Everyone",
+    title: "LearnAI Forsyth | AI belongs to everyone",
     description:
-      "Free AI workshops, plus custom AI tools built for Forsyth County businesses and nonprofits.",
-    images: ["/logo-full.png"],
+      "Learn it. Build it. Pass it on. Free, practical AI education made in Forsyth County.",
+    images: ["/brand/learn-ai-hero.png"],
   },
 };
 
@@ -46,12 +50,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${sora.variable} h-full antialiased dark`}
+      data-scroll-behavior="smooth"
+      className={`${jakarta.variable} ${sora.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col" style={{ background: "var(--background)", color: "var(--foreground)" }}>
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
