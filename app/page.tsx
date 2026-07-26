@@ -1,604 +1,391 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  GraduationCap,
-  Users,
-  Briefcase,
-  Calendar,
-  Sparkles,
-  Building2,
-  Zap,
-  Bot,
+  ArrowUpRight,
   BarChart3,
-  FileText,
-  Workflow,
-  Presentation,
+  Bot,
+  BriefcaseBusiness,
   Check,
-  HeartHandshake,
+  FileText,
+  GraduationCap,
+  Heart,
+  Lightbulb,
+  School,
+  Sparkles,
+  Users,
 } from "lucide-react";
-import { blogPosts, events, pillars, services, socials } from "@/lib/data";
-import { InstagramIcon } from "@/components/InstagramIcon";
-import { HeroMark } from "@/components/HeroMark";
+import { pillars, services, socials, teamMembers } from "@/lib/data";
 
-/*  Animation helpers  */
-
-// For hero (always visible on load — animates on mount)
-function HeroFadeUp({
+function Reveal({
   children,
-  delay = 0,
   className = "",
+  delay = 0,
 }: {
   children: React.ReactNode;
-  delay?: number;
   className?: string;
+  delay?: number;
 }) {
   return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-// For below-fold sections (animates on scroll)
-function FadeUp({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+      viewport={{ once: true, margin: "-70px" }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-/*  Config maps  */
-const pillarConfig = {
-  students:   { Icon: GraduationCap, accent: "var(--brand-blue)" },
-  teachers:   { Icon: Users,          accent: "var(--brand-purple)" },
-  businesses: { Icon: Briefcase,      accent: "var(--brand-pink)" },
-  government: { Icon: Building2,      accent: "var(--brand-green)" },
-} as const;
+const paths = [
+  {
+    number: "01",
+    word: "Learn it.",
+    text: "Plain-English social posts today, with a fuller curriculum and friendly workshops being built for the months ahead.",
+    href: "/curriculum",
+    link: "Preview the learning roadmap",
+    icon: GraduationCap,
+  },
+  {
+    number: "02",
+    word: "Build it.",
+    text: "Real projects for real local organizations, guided by curiosity and grounded in what people actually need.",
+    href: "/services",
+    link: "See what we build",
+    icon: Lightbulb,
+  },
+  {
+    number: "03",
+    word: "Pass it on.",
+    text: "Open resources, peer mentoring, and a community that gets smarter when knowledge moves freely.",
+    href: "/about",
+    link: "Meet the mission",
+    icon: Heart,
+  },
+];
 
-const serviceIcons = {
-  chatbots:         Bot,
-  dashboards:       BarChart3,
-  "resume-builder": FileText,
-  automation:       Workflow,
-  training:         Presentation,
-} as const;
-
-const serviceAccents = {
-  chatbots:         "var(--brand-purple)",
-  dashboards:       "var(--brand-blue)",
-  "resume-builder": "var(--brand-pink)",
-  automation:       "var(--brand-green)",
-  training:         "var(--brand-purple)",
-} as const;
-
-const contactHref = `mailto:${socials.email}?subject=Project%20Inquiry%20%E2%80%94%20LearnAI%20Forsyth`;
+const pillarIcons = [GraduationCap, School, BriefcaseBusiness, Users];
+const serviceIcons = [Bot, BarChart3, FileText];
 
 export default function Home() {
+  const founders = teamMembers.filter((member) => member.image).slice(0, 3);
+
   return (
     <>
-      {/*  Hero  */}
-      <section className="relative overflow-hidden" style={{ background: "var(--background)" }}>
-        <div className="absolute inset-0 brand-grid pointer-events-none opacity-60" />
-        <div
-          className="brand-glow w-[600px] h-[600px] -top-40 -left-32 opacity-20"
-          style={{ background: "var(--brand-purple)" }}
-        />
-        <div
-          className="brand-glow w-[400px] h-[400px] top-10 right-0 opacity-10"
-          style={{ background: "var(--brand-pink)" }}
-        />
+      <section className="home-hero">
+        <div className="hero-noise" aria-hidden="true" />
+        <div className="hero-orb hero-orb-one" aria-hidden="true" />
+        <div className="hero-orb hero-orb-two" aria-hidden="true" />
 
-        {/* Oversized brand mark, cropped by the viewport edge */}
-        <HeroMark
-          className="
-            pointer-events-none select-none absolute
-            hidden md:block
-            w-[560px] lg:w-[680px] xl:w-[780px]
-            -right-[9rem] lg:-right-[11rem] xl:-right-[13rem]
-            top-1/2 -translate-y-1/2
-            opacity-[0.17]
-          "
-        />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24 md:pt-40 md:pb-32">
-          <HeroFadeUp delay={0.05}>
-            <div className="badge mb-7">
-              <Sparkles className="w-3 h-3" />
-              Free · Student-Led · Forsyth County
-            </div>
-          </HeroFadeUp>
-
-          <HeroFadeUp delay={0.14}>
-            <h1
-              className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.06] max-w-3xl"
-              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+        <div className="hero-shell">
+          <div className="hero-copy">
+            <motion.div
+              className="hero-eyebrow"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
             >
-              We teach AI.<br />
-              We <span className="brand-gradient-text">build with it</span> too.
-            </h1>
-          </HeroFadeUp>
+              <span className="eyebrow-dot" />
+              Student-led in Forsyth County
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            </motion.div>
 
-          <HeroFadeUp delay={0.24}>
-            <p
-              className="mt-6 text-lg md:text-xl max-w-2xl leading-relaxed"
-              style={{ color: "var(--muted)" }}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              Free AI workshops for students and teachers — plus real AI tools
-              (chatbots, dashboards, automations) built by our student team for{" "}
-              <span style={{ color: "var(--foreground)" }}>
-                Forsyth County businesses and nonprofits
-              </span>.
-            </p>
-          </HeroFadeUp>
+              AI belongs
+              <span className="hero-gradient-line">to everyone.</span>
+            </motion.h1>
 
-          <HeroFadeUp delay={0.34}>
-            <div className="flex flex-wrap gap-3 mt-10">
-              <Link href="/services" className="btn-primary">
-                See what we build <ArrowRight className="w-4 h-4" />
+            <motion.p
+              className="hero-intro"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Beginner-friendly AI education on social media today, with our first
+              community workshop planned for the next few months. No hype. No gatekeeping.
+            </motion.p>
+
+            <motion.div
+              className="hero-actions"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+            >
+              <a href={socials.instagram} target="_blank" rel="noopener noreferrer" className="btn-primary btn-large">
+                Learn with us now <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <Link href="/about" className="btn-text">
+                Why we exist <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/events" className="btn-ghost">
-                <Calendar className="w-4 h-4" />
-                Find a workshop
-              </Link>
-            </div>
-          </HeroFadeUp>
+            </motion.div>
 
-          <HeroFadeUp delay={0.44}>
-            <p
-              className="mt-14 text-sm max-w-lg leading-relaxed border-l-2 pl-4"
-              style={{ borderColor: "var(--brand-purple)", color: "var(--muted)" }}
+            <motion.div
+              className="hero-proof"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.42 }}
             >
-              Run a nonprofit in Forsyth County?{" "}
-              <span style={{ color: "var(--foreground)" }}>
-                We&apos;ll build your chatbot, dashboard, or automation for free.
-              </span>{" "}
-              Students get real experience; you get a real tool.
-            </p>
-          </HeroFadeUp>
-        </div>
-      </section>
-
-      {/*  Services (bento)  */}
-      <section id="services" className="py-24 relative" style={{ background: "var(--bg-alt)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-              <div className="max-w-2xl">
-                <div className="section-label mb-3">What we build</div>
-                <h2
-                  className="text-4xl md:text-5xl font-bold"
-                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                >
-                  AI tools for local{" "}
-                  <span className="brand-gradient-text">businesses & nonprofits</span>
-                </h2>
-                <p className="mt-4" style={{ color: "var(--muted)" }}>
-                  Our student team designs, builds, and hands off real AI products.{" "}
-                  <span style={{ color: "var(--brand-green)", fontWeight: 600 }}>
-                    Free for Forsyth nonprofits
-                  </span>{" "}
-                  — at-cost for local small businesses.
-                </p>
+              <div className="proof-faces" aria-hidden="true">
+                {founders.map((founder) => (
+                  <Image
+                    key={founder.name}
+                    src={founder.image!}
+                    alt=""
+                    width={38}
+                    height={38}
+                  />
+                ))}
               </div>
-              <Link
-                href="/services"
-                className="btn-ghost self-start md:self-auto whitespace-nowrap"
-              >
-                All services <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </FadeUp>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {services.map((s, i) => {
-              const Icon = serviceIcons[s.id as keyof typeof serviceIcons];
-              const accent = serviceAccents[s.id as keyof typeof serviceAccents];
-              const featured = s.featured;
-              return (
-                <FadeUp
-                  key={s.id}
-                  delay={i * 0.07}
-                  className={featured ? "md:col-span-2" : ""}
-                >
-                  <a
-                    href={contactHref}
-                    className="service-card block p-7 md:p-8 h-full group"
-                  >
-                    <div className="flex items-start justify-between mb-6">
-                      <div
-                        className="w-11 h-11 rounded-xl flex items-center justify-center"
-                        style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)` }}
-                      >
-                        <Icon className="w-5 h-5" style={{ color: accent }} />
-                      </div>
-                      <span
-                        className="text-xs font-semibold uppercase tracking-wider"
-                        style={{ color: accent }}
-                      >
-                        {s.tagline}
-                      </span>
-                    </div>
-                    <h3
-                      className="text-xl md:text-2xl font-bold mb-3"
-                      style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                    >
-                      {s.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--muted)" }}>
-                      {s.description}
-                    </p>
-                    <ul className="space-y-2.5">
-                      {s.deliverables.map((d) => (
-                        <li key={d} className="flex items-center gap-2.5 text-sm" style={{ color: "var(--foreground)" }}>
-                          <span className="tick">
-                            <Check className="w-3 h-3" />
-                          </span>
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                    <div
-                      className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold transition-transform group-hover:translate-x-1"
-                      style={{ color: "var(--brand-purple)" }}
-                    >
-                      Start a conversation <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </a>
-                </FadeUp>
-              );
-            })}
-
-            {/* Nonprofit callout fills the last bento cell */}
-            <FadeUp delay={0.35}>
-              <div
-                className="service-card p-7 md:p-8 h-full flex flex-col justify-between"
-                style={{ background: "linear-gradient(160deg, rgba(52,211,153,0.06), var(--card))" }}
-              >
-                <div>
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center mb-6"
-                    style={{ background: "rgba(52,211,153,0.12)" }}
-                  >
-                    <HeartHandshake className="w-5 h-5" style={{ color: "var(--brand-green)" }} />
-                  </div>
-                  <h3
-                    className="text-xl font-bold mb-3"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                  >
-                    Run a nonprofit?
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Every service on this page is free for Forsyth County nonprofits.
-                    Students get real-world experience; your mission gets real tools.
-                  </p>
-                </div>
-                <a
-                  href={contactHref}
-                  className="btn-primary mt-7 self-start text-sm py-2.5 px-5"
-                >
-                  Tell us what you need
-                </a>
-              </div>
-            </FadeUp>
-          </div>
-        </div>
-      </section>
-
-      {/*  Pillars  */}
-      <section className="py-24 relative" style={{ background: "var(--background)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div className="text-center mb-16">
-              <div className="section-label mb-3">Who we serve</div>
-              <h2
-                className="text-4xl md:text-5xl font-bold"
-                style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-              >
-                Our <span className="brand-gradient-text">Pillars</span>
-              </h2>
-              <p className="mt-4 max-w-xl mx-auto" style={{ color: "var(--muted)" }}>
-                Four audiences. One mission — make AI feel approachable for everyone in Forsyth County.
+              <p>
+                <strong>Made by students.</strong>
+                <span>Built for the whole community.</span>
               </p>
-            </div>
-          </FadeUp>
+            </motion.div>
+          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pillars.map((p, i) => {
-              const cfg = pillarConfig[p.id as keyof typeof pillarConfig];
-              if (!cfg) return null;
-              const { Icon, accent } = cfg;
+          <motion.div
+            className="hero-visual"
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="LearnAI community learning illustration"
+          >
+            <div className="visual-grid" aria-hidden="true" />
+            <div className="visual-ring ring-one" aria-hidden="true" />
+            <div className="visual-ring ring-two" aria-hidden="true" />
+
+            <div className="brand-center">
+              <div className="brand-center-glow" aria-hidden="true" />
+              <Image src="/logo-mark.png" alt="LearnAI" width={190} height={190} priority />
+              <span>Learn boldly.</span>
+            </div>
+
+            <div className="floating-card lesson-card">
+              <div className="card-topline">
+                <span>Today’s tiny lesson</span>
+                <span className="status-dot" />
+              </div>
+              <p>What makes a prompt useful?</p>
+              <div className="prompt-chips">
+                <span>context</span><span>goal</span><span>voice</span>
+              </div>
+            </div>
+
+            <div className="floating-card progress-card">
+              <div className="progress-head">
+                <span>Your path</span>
+                <strong>72%</strong>
+              </div>
+              <div className="progress-track"><span /></div>
+              <ul>
+                <li><Check aria-hidden="true" /> Ask better questions</li>
+                <li><Check aria-hidden="true" /> Build something useful</li>
+                <li className="is-next"><span /> Share what you learned</li>
+              </ul>
+            </div>
+
+            <div className="floating-note">
+              <span className="note-spark">✦</span>
+              <p>“Wait—I can actually do this.”</p>
+              <small>The feeling we are building toward</small>
+            </div>
+
+            <span className="orbit-dot dot-one" aria-hidden="true" />
+            <span className="orbit-dot dot-two" aria-hidden="true" />
+            <span className="orbit-dot dot-three" aria-hidden="true" />
+          </motion.div>
+        </div>
+
+        <div className="hero-values" aria-label="Our commitments">
+          <span>100% free education</span>
+          <span>Real-world projects</span>
+          <span>People before platforms</span>
+          <span>Forsyth County, GA</span>
+        </div>
+      </section>
+
+      <section className="manifesto-section">
+        <div className="section-shell">
+          <Reveal className="manifesto-heading">
+            <p className="section-kicker">Our kind of AI education</p>
+            <h2>Less “future of everything.”<br /><em>More useful by Tuesday.</em></h2>
+            <p className="section-deck">
+              We make intimidating technology feel understandable, practical, and genuinely
+              worth caring about.
+            </p>
+          </Reveal>
+
+          <div className="path-grid">
+            {paths.map((path, index) => {
+              const Icon = path.icon;
               return (
-                <FadeUp key={p.id} delay={i * 0.08}>
-                  <div className="brand-card p-7 h-full">
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
-                      style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)` }}
-                    >
-                      <Icon className="w-5 h-5" style={{ color: accent }} />
-                    </div>
-                    <h3
-                      className="text-lg font-bold mb-1"
-                      style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                    >
-                      {p.title}
-                    </h3>
-                    <p
-                      className="text-xs font-semibold uppercase tracking-wider mb-3"
-                      style={{ color: accent }}
-                    >
-                      {p.tagline}
-                    </p>
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                      {p.description}
-                    </p>
+                <Reveal key={path.word} delay={index * 0.08} className="path-card">
+                  <div className="path-card-top">
+                    <span>{path.number}</span>
+                    <Icon aria-hidden="true" />
                   </div>
-                </FadeUp>
+                  <h3>{path.word}</h3>
+                  <p>{path.text}</p>
+                  <Link href={path.href}>
+                    {path.link} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/*  Stats bar  */}
-      <section className="py-16" style={{ background: "var(--bg-surf)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: "100%", label: "Free Programs", accent: "var(--brand-purple)" },
-              { value: "5",    label: "Services Offered", accent: "var(--brand-blue)" },
-              { value: "$0",   label: "Cost to Nonprofits", accent: "var(--brand-green)" },
-              { value: "2026", label: "Founded", accent: "var(--brand-pink)" },
-            ].map(({ value, label, accent }, i) => (
-              <FadeUp key={label} delay={i * 0.06} className="text-center">
-                <div
-                  className="text-4xl font-extrabold mb-1"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    background: `linear-gradient(135deg, ${accent}, var(--foreground))`,
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  {value}
-                </div>
-                <div className="text-sm font-medium" style={{ color: "var(--muted)" }}>
-                  {label}
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/*  Upcoming Events  */}
-      <section className="py-24" style={{ background: "var(--background)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div className="flex items-end justify-between mb-12">
-              <div>
-                <div className="section-label mb-2">Learn with us</div>
-                <h2
-                  className="text-3xl md:text-4xl font-bold"
-                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                >
-                  Upcoming Events
-                </h2>
-                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
-                  In-person workshops and free online webinars
-                </p>
-              </div>
-              <Link
-                href="/events"
-                className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold link-purple"
-              >
-                All events <ArrowRight className="w-4 h-4" />
-              </Link>
+      <section className="human-section">
+        <div className="section-shell human-grid">
+          <Reveal className="human-portrait">
+            <div className="portrait-backdrop" aria-hidden="true">local<br />on purpose.</div>
+            <div className="founder-collage">
+              {founders.map((founder, index) => (
+                <figure key={founder.name} className={`founder-photo founder-${index + 1}`}>
+                  <Image
+                    src={founder.image!}
+                    alt={founder.name}
+                    width={260}
+                    height={320}
+                    sizes="(max-width: 768px) 44vw, 240px"
+                  />
+                  <figcaption>{founder.name.split(" ")[0]}</figcaption>
+                </figure>
+              ))}
             </div>
-          </FadeUp>
+            <div className="hand-note">yes, actual humans →</div>
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-5">
-            {events.slice(0, 2).map((event, i) => (
-              <FadeUp key={event.id} delay={i * 0.1}>
-                <div className="brand-card p-7 h-full">
-                  <div className="flex items-center gap-2 mb-5">
-                    <span
-                      className="px-3 py-1 rounded-full text-xs font-semibold"
-                      style={{ background: "rgba(96,165,250,0.12)", color: "var(--brand-blue)" }}
-                    >
-                      {event.type}
-                    </span>
-                    {event.free && (
-                      <span
-                        className="px-3 py-1 rounded-full text-xs font-semibold"
-                        style={{ background: "rgba(52,211,153,0.12)", color: "var(--brand-green)" }}
-                      >
-                        Free
-                      </span>
-                    )}
-                  </div>
-                  <h3
-                    className="text-xl font-bold mb-2"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                  >
-                    {event.title}
-                  </h3>
-                  <div className="flex items-center gap-2 text-sm mb-3" style={{ color: "var(--muted)" }}>
-                    <Calendar className="w-4 h-4" />
-                    {event.date} · {event.time}
-                  </div>
-                  <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--muted)" }}>
-                    {event.description}
-                  </p>
-                  <Link
-                    href="/events"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold link-purple"
-                  >
-                    Register free <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/*  Instagram  */}
-      <section className="py-24" style={{ background: "var(--bg-alt)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div
-              className="service-card p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
-            >
-              <div className="flex items-start gap-5">
-                <div className="ig-gradient w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0">
-                  <InstagramIcon className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h2
-                    className="text-2xl md:text-3xl font-bold"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                  >
-                    Follow the journey
-                  </h2>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    Workshop announcements, AI explainers, and behind-the-scenes from the team —
-                    all on{" "}
-                    <span style={{ color: "var(--foreground)", fontWeight: 600 }}>
-                      {socials.instagramHandle}
-                    </span>.
-                  </p>
-                </div>
-              </div>
-              <a
-                href={socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary whitespace-nowrap"
-              >
-                <InstagramIcon className="w-4 h-4" />
-                Follow on Instagram
-              </a>
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/*  Blog  */}
-      <section className="py-24" style={{ background: "var(--background)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div className="flex items-end justify-between mb-12">
-              <div>
-                <div className="section-label mb-2">Writing</div>
-                <h2
-                  className="text-3xl md:text-4xl font-bold"
-                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                >
-                  From the Blog
-                </h2>
-                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
-                  Plain-English writing about AI, learning, and Forsyth.
-                </p>
-              </div>
-              <Link
-                href="/blog"
-                className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold link-purple"
-              >
-                All posts <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </FadeUp>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {blogPosts.map((post, i) => (
-              <FadeUp key={post.slug} delay={i * 0.08}>
-                <Link href={`/blog/${post.slug}`} className="brand-card p-6 h-full flex flex-col">
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {post.tags.slice(0, 2).map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
-                        style={{ background: "rgba(139,114,255,0.1)", color: "var(--brand-purple)" }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <h3
-                    className="font-bold mb-2 line-clamp-2 flex-1"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                  >
-                    {post.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed line-clamp-2 mb-4" style={{ color: "var(--muted)" }}>
-                    {post.excerpt}
-                  </p>
-                  <p className="text-xs font-medium" style={{ color: "var(--muted)" }}>
-                    {post.date}
-                  </p>
-                </Link>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/*  CTA  */}
-      <section className="py-28 relative overflow-hidden" style={{ background: "var(--bg-alt)" }}>
-        <div
-          className="brand-glow w-[500px] h-[500px] -bottom-32 left-1/2 -translate-x-1/2 opacity-20"
-          style={{ background: "var(--brand-purple)" }}
-        />
-        <div className="relative max-w-3xl mx-auto px-4 text-center">
-          <FadeUp>
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-8"
-              style={{ background: "rgba(139,114,255,0.15)", border: "1px solid var(--border)" }}
-            >
-              <Zap className="w-7 h-7" style={{ color: "var(--brand-purple)" }} />
-            </div>
-            <h2
-              className="text-4xl md:text-5xl font-bold mb-5"
-              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-            >
-              Let&apos;s build something for Forsyth.
-            </h2>
-            <p className="text-lg mb-10" style={{ color: "var(--muted)" }}>
-              Whether you want to learn AI, need a tool built, or want to join the team —
-              we&apos;d love to hear from you.
+          <Reveal className="human-copy" delay={0.1}>
+            <p className="section-kicker">Born in Forsyth</p>
+            <h2>Made here, by people who live here.</h2>
+            <p className="human-lead">
+              We’re three Forsyth students who kept seeing the same problem: AI was moving
+              fast, while practical education felt expensive, intimidating, or vague.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href={contactHref} className="btn-primary">
-                Start a project <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/join" className="btn-ghost">
-                Join the Team
+            <p>
+              So we started building the thing we wished existed. Today that begins with
+              social content; next comes a welcoming first workshop and a fuller curriculum.
+            </p>
+            <div className="human-links">
+              <Link href="/team" className="btn-primary">
+                Meet the team <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
+              <a href={socials.instagram} target="_blank" rel="noopener noreferrer" className="btn-text">
+                Follow the journey <span aria-hidden="true">↗</span>
+              </a>
             </div>
-          </FadeUp>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="people-section">
+        <div className="section-shell">
+          <Reveal className="split-heading">
+            <div>
+              <p className="section-kicker">A seat for every kind of learner</p>
+              <h2>Start exactly where you are.</h2>
+            </div>
+            <p>
+              Different starting points, one goal: build learning that gives people more
+              clarity, more confidence, and something useful to try next.
+            </p>
+          </Reveal>
+
+          <div className="people-grid">
+            {pillars.map((pillar, index) => {
+              const Icon = pillarIcons[index];
+              return (
+                <Reveal key={pillar.id} delay={index * 0.06} className="people-card">
+                  <div className="people-card-number">0{index + 1}</div>
+                  <Icon aria-hidden="true" />
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
+                  <span className="people-tag">{pillar.tagline}</span>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <div className="impact-strip">
+            <div><strong>100%</strong><span>free social learning</span></div>
+            <div><strong>4</strong><span>audiences we are designing for</span></div>
+            <div><strong>1</strong><span>county we call home</span></div>
+            <div><strong>0</strong><span>jargon required</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="build-section">
+        <div className="section-shell">
+          <Reveal className="build-heading">
+            <p className="section-kicker">Learning gets real when you make something</p>
+            <h2>We don’t just talk about AI.<br /><span>We put it to work.</span></h2>
+          </Reveal>
+
+          <div className="build-grid">
+            {services.slice(0, 3).map((service, index) => {
+              const Icon = serviceIcons[index];
+              return (
+                <Reveal key={service.id} delay={index * 0.08} className={`build-card build-card-${index + 1}`}>
+                  <div className="build-icon"><Icon aria-hidden="true" /></div>
+                  <p className="build-tag">{service.tagline}</p>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <ul>
+                    {service.deliverables.slice(0, 2).map((item) => (
+                      <li key={item}><Check aria-hidden="true" /> {item}</li>
+                    ))}
+                  </ul>
+                </Reveal>
+              );
+            })}
+
+            <Reveal className="nonprofit-card" delay={0.22}>
+              <div>
+                <span className="nonprofit-icon"><Heart aria-hidden="true" /></span>
+                <p className="section-kicker">For Forsyth nonprofits</p>
+                <h3>Your mission is the budget.</h3>
+                <p>
+                  Our builds are free for local nonprofits. You get a useful tool; students
+                  get meaningful experience. Everyone wins.
+                </p>
+              </div>
+              <Link href="/services">
+                Tell us what you need <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="closing-section">
+        <div className="closing-orbit" aria-hidden="true" />
+        <div className="closing-shell">
+          <Reveal>
+            <p className="section-kicker">Your next question is a good one</p>
+            <h2>Bring your curiosity.<br />We’ll bring the whiteboard.</h2>
+            <p>
+              Learn with us, build with us, or help us make practical AI education
+              available to more people in Forsyth County.
+            </p>
+            <div className="closing-actions">
+              <Link href="/events" className="btn-light">
+                Workshops coming soon <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link href="/join" className="btn-outline-light">Join LearnAI</Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

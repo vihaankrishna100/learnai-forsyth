@@ -5,22 +5,41 @@ import { Sun, Moon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
-  if (!mounted) return <div className="w-9 h-9" />;
+  const isDark = mounted && resolvedTheme === "dark";
+
+  const toggleTheme = () => {
+    const applyTheme = () => setTheme(isDark ? "light" : "dark");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const transitionDocument = document as Document & {
+      startViewTransition?: (callback: () => void) => void;
+    };
+
+    if (!prefersReducedMotion && transitionDocument.startViewTransition) {
+      transitionDocument.startViewTransition(applyTheme);
+      return;
+    }
+
+    applyTheme();
+  };
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-      aria-label="Toggle theme"
+      onClick={toggleTheme}
+      className="theme-toggle"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-yellow-400" />
+      <span className="sr-only">
+        {isDark ? "Switch to light mode" : "Switch to dark mode"}
+      </span>
+      {isDark ? (
+        <Sun key="sun" className="w-[18px] h-[18px]" aria-hidden="true" />
       ) : (
-        <Moon className="w-5 h-5 text-gray-600" />
+        <Moon key="moon" className="w-[18px] h-[18px]" aria-hidden="true" />
       )}
     </button>
   );

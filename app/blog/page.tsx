@@ -1,9 +1,12 @@
-import { blogPosts } from "@/lib/data";
 import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, PenLine, Sparkles } from "lucide-react";
+import { blogPosts } from "@/lib/data";
+import { PageHero } from "@/components/InnerPage";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Blog — LearnAI Forsyth",
+export const metadata: Metadata = {
+  title: "Ideas",
+  description: "Plain-English notes on AI, learning, classrooms, and community from LearnAI Forsyth.",
 };
 
 export default function BlogPage() {
@@ -11,80 +14,39 @@ export default function BlogPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="bg-gradient-to-br from-gray-800 to-gray-900 dark:from-gray-950 dark:to-black py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center text-white">
-          <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-6">
-            <BookOpen className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">The LearnAI Blog</h1>
-          <p className="text-lg text-gray-300 max-w-xl mx-auto">
-            Guides, insights, and news about AI education — written for students, teachers, and business owners.
-          </p>
+      <PageHero
+        variant="editorial"
+        eyebrow="Ideas from LearnAI"
+        title={<>Writing for people<br /><span>with better things to do.</span></>}
+        description="Useful notes on AI, classrooms, local work, and learning—without pretending every new tool changes civilization before lunch."
+      >
+        <div className="ideas-notebook-card">
+          <div className="notebook-rings" aria-hidden="true">{Array.from({ length: 7 }).map((_, index) => <span key={index} />)}</div>
+          <PenLine aria-hidden="true" /><p>In the margins</p><h3>Clarity is a form<br />of generosity.</h3><span>LearnAI editorial note · 001</span>
         </div>
-      </section>
+      </PageHero>
 
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Featured */}
-          <div className="mb-14">
-            <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-4">Featured Post</p>
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group block bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 hover:shadow-lg transition-all"
-            >
-              <div className="flex flex-wrap gap-2 mb-5">
-                {featured.tags.map((tag) => (
-                  <span key={tag} className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                {featured.title}
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-5">{featured.excerpt}</p>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-400 dark:text-gray-500">
-                  {featured.date} · {featured.author}
-                </span>
-                <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:gap-2 transition-all">
-                  Read more <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
-          </div>
+      <section className="inner-section ideas-section">
+        <div className="inner-shell">
+          <p className="section-kicker">Featured read</p>
+          <Link href={`/blog/${featured.slug}`} className="featured-essay">
+            <div className="featured-essay-art"><BookOpen aria-hidden="true" /><span>READ / 01</span><div className="essay-orbit" aria-hidden="true" /></div>
+            <div className="featured-essay-copy"><div>{featured.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><h2>{featured.title}</h2><p>{featured.excerpt}</p><footer><span>{featured.author} · {featured.date}</span><strong>Read the essay <ArrowRight aria-hidden="true" /></strong></footer></div>
+          </Link>
 
-          {/* Rest */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {rest.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 hover:shadow-md transition-all"
-              >
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
-                  {post.title}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3 mb-4">
-                  {post.excerpt}
-                </p>
-                <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
-                  <span>{post.date} · {post.author}</span>
-                  <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-medium">
-                    Read <ArrowRight className="w-3 h-3" />
-                  </span>
-                </div>
+          <div className="ideas-divider"><span>More from the notebook</span></div>
+          <div className="essay-grid">
+            {rest.map((post, index) => (
+              <Link href={`/blog/${post.slug}`} key={post.slug}>
+                <div className="essay-card-index">0{index + 2}</div>
+                <div className="essay-card-tags">{post.tags.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}</div>
+                <h2>{post.title}</h2><p>{post.excerpt}</p>
+                <footer><span>{post.author}</span><span>{post.date}</span><ArrowRight aria-hidden="true" /></footer>
               </Link>
             ))}
           </div>
+
+          <div className="ideas-bottom-note"><Sparkles aria-hidden="true" /><div><h2>Have a question worth unpacking?</h2><p>The best LearnAI topics usually begin with something someone was almost embarrassed to ask.</p></div><a href="mailto:learnai.forsyth@gmail.com?subject=An%20idea%20for%20the%20LearnAI%20blog">Send us the question <ArrowRight aria-hidden="true" /></a></div>
         </div>
       </section>
     </>

@@ -1,305 +1,96 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Bot,
-  BarChart3,
-  FileText,
-  Workflow,
-  Presentation,
-  Check,
-  HeartHandshake,
-  MessageSquare,
-  Hammer,
-  Rocket,
-  LifeBuoy,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, BarChart3, Bot, Check, FileText, HeartHandshake, MessageSquare, Presentation, Rocket, Workflow } from "lucide-react";
 import { services, socials } from "@/lib/data";
+import { PageCTA, PageHero, SectionIntro } from "@/components/InnerPage";
+import type { Metadata } from "next";
 
-const serviceIcons = {
-  chatbots:         Bot,
-  dashboards:       BarChart3,
-  "resume-builder": FileText,
-  automation:       Workflow,
-  training:         Presentation,
-} as const;
+export const metadata: Metadata = {
+  title: "Community builds",
+  description: "Practical AI tools built by LearnAI students for Forsyth County nonprofits and small businesses.",
+};
 
-const serviceAccents = {
-  chatbots:         "var(--brand-purple)",
-  dashboards:       "var(--brand-blue)",
-  "resume-builder": "var(--brand-pink)",
-  automation:       "var(--brand-green)",
-  training:         "var(--brand-purple)",
-} as const;
-
-const contactHref = `mailto:${socials.email}?subject=Project%20Inquiry%20%E2%80%94%20LearnAI%20Forsyth`;
-
-const process = [
-  {
-    Icon: MessageSquare,
-    title: "1 · Discover",
-    description:
-      "A free 30-minute conversation. Tell us what eats your time or what your community needs — we'll tell you honestly whether AI helps.",
-  },
-  {
-    Icon: Hammer,
-    title: "2 · Build",
-    description:
-      "Our student team builds a working version in weeks, not months. You see progress early and steer the direction.",
-  },
-  {
-    Icon: Rocket,
-    title: "3 · Launch",
-    description:
-      "We deploy it, put it in your hands, and walk your team through everything — no technical background required.",
-  },
-  {
-    Icon: LifeBuoy,
-    title: "4 · Support",
-    description:
-      "A written handoff guide plus check-ins. If something breaks or needs a tweak, we're a message away.",
-  },
-];
-
-function FadeUp({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function HeroFadeUp({
-  children,
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const icons = { chatbots: Bot, dashboards: BarChart3, "resume-builder": FileText, automation: Workflow, training: Presentation } as const;
+const contactHref = `mailto:${socials.email}?subject=Project%20idea%20for%20LearnAI%20Forsyth`;
 
 export default function ServicesPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden" style={{ background: "var(--background)" }}>
-        <div className="absolute inset-0 brand-grid pointer-events-none opacity-60" />
-        <div
-          className="brand-glow w-[500px] h-[500px] -top-40 left-1/3 opacity-15"
-          style={{ background: "var(--brand-purple)" }}
-        />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 md:pt-32 md:pb-24 text-center">
-          <HeroFadeUp delay={0.05}>
-            <div className="badge mb-7">Services</div>
-          </HeroFadeUp>
-          <HeroFadeUp delay={0.14}>
-            <h1
-              className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.08] max-w-3xl mx-auto"
-              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-            >
-              Real AI tools, built by students,{" "}
-              <span className="brand-gradient-text">for your mission.</span>
-            </h1>
-          </HeroFadeUp>
-          <HeroFadeUp delay={0.24}>
-            <p className="mt-6 text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--muted)" }}>
-              Chatbots, dashboards, resume builders, automations, and training —{" "}
-              <span style={{ color: "var(--brand-green)", fontWeight: 600 }}>
-                free for Forsyth County nonprofits
-              </span>
-              , at-cost for local small businesses.
-            </p>
-          </HeroFadeUp>
-          <HeroFadeUp delay={0.34}>
-            <div className="flex flex-wrap gap-3 justify-center mt-10">
-              <a href={contactHref} className="btn-primary">
-                Start a free conversation <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </HeroFadeUp>
+      <PageHero
+        variant="blueprint"
+        eyebrow="Community builds"
+        title={<>Useful AI.<br /><span>Built with you, not at you.</span></>}
+        description="Our student team turns real local problems into thoughtful tools—then makes sure the people using them feel confident owning what comes next."
+      >
+        <div className="build-brief-card">
+          <div className="brief-card-top"><span>Community project brief</span><span>Open</span></div>
+          <h3>“We spend hours answering the same questions.”</h3>
+          <div className="brief-arrow">↓</div>
+          <div className="brief-solution"><Bot aria-hidden="true" /><div><strong>A friendly FAQ assistant</strong><span>Built around your voice and your actual information.</span></div></div>
+          <p>No buzzwords in the handoff. Promise.</p>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Services grid */}
-      <section className="py-24" style={{ background: "var(--bg-alt)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-5">
-            {services.map((s, i) => {
-              const Icon = serviceIcons[s.id as keyof typeof serviceIcons];
-              const accent = serviceAccents[s.id as keyof typeof serviceAccents];
+      <section className="inner-section inner-alt">
+        <div className="inner-shell">
+          <SectionIntro
+            eyebrow="What we can make together"
+            title={<>Small team.<br /><span className="brand-gradient-text">Surprisingly useful builds.</span></>}
+            description="We choose projects where students can learn deeply and a local organization can feel the difference."
+          />
+          <div className="services-editorial-grid">
+            {services.map((service, index) => {
+              const Icon = icons[service.id as keyof typeof icons];
               return (
-                <FadeUp key={s.id} delay={i * 0.06}>
-                  <div className="service-card p-8 h-full">
-                    <div className="flex items-start justify-between mb-6">
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center"
-                        style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)` }}
-                      >
-                        <Icon className="w-6 h-6" style={{ color: accent }} />
-                      </div>
-                      <span
-                        className="text-xs font-semibold uppercase tracking-wider"
-                        style={{ color: accent }}
-                      >
-                        {s.tagline}
-                      </span>
-                    </div>
-                    <h2
-                      className="text-2xl font-bold mb-3"
-                      style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                    >
-                      {s.title}
-                    </h2>
-                    <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--muted)" }}>
-                      {s.description}
-                    </p>
-                    <ul className="space-y-2.5">
-                      {s.deliverables.map((d) => (
-                        <li
-                          key={d}
-                          className="flex items-center gap-2.5 text-sm"
-                          style={{ color: "var(--foreground)" }}
-                        >
-                          <span className="tick">
-                            <Check className="w-3 h-3" />
-                          </span>
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </FadeUp>
+                <article key={service.id} className={`service-editorial-card service-tone-${(index % 4) + 1}`}>
+                  <div className="service-editorial-top"><span>0{index + 1}</span><Icon aria-hidden="true" /></div>
+                  <p className="service-editorial-tag">{service.tagline}</p>
+                  <h2>{service.title}</h2>
+                  <p>{service.description}</p>
+                  <ul>{service.deliverables.map((item) => <li key={item}><Check aria-hidden="true" /> {item}</li>)}</ul>
+                  <a href={contactHref}>Talk through an idea <ArrowUpRight aria-hidden="true" /></a>
+                </article>
               );
             })}
-
-            {/* Nonprofit callout */}
-            <FadeUp delay={0.3}>
-              <div
-                className="service-card p-8 h-full flex flex-col justify-between"
-                style={{ background: "linear-gradient(160deg, rgba(52,211,153,0.07), var(--card))" }}
-              >
-                <div>
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
-                    style={{ background: "rgba(52,211,153,0.12)" }}
-                  >
-                    <HeartHandshake className="w-6 h-6" style={{ color: "var(--brand-green)" }} />
-                  </div>
-                  <h2
-                    className="text-2xl font-bold mb-3"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                  >
-                    Nonprofits build free.
-                  </h2>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    We&apos;re a student-led nonprofit ourselves. Serving Forsyth County
-                    organizations is the whole point — your project gives our students
-                    real-world experience, and you get a real tool at zero cost.
-                  </p>
-                </div>
-                <a href={contactHref} className="btn-primary mt-8 self-start">
-                  Tell us about your org <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-            </FadeUp>
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="py-24" style={{ background: "var(--background)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div className="text-center mb-16">
-              <div className="section-label mb-3">How it works</div>
-              <h2
-                className="text-3xl md:text-4xl font-bold"
-                style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-              >
-                From first call to launch
-              </h2>
-            </div>
-          </FadeUp>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {process.map(({ Icon, title, description }, i) => (
-              <FadeUp key={title} delay={i * 0.08}>
-                <div className="brand-card p-7 h-full">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
-                    style={{ background: "rgba(139,114,255,0.12)" }}
-                  >
-                    <Icon className="w-5 h-5" style={{ color: "var(--brand-purple)" }} />
-                  </div>
-                  <h3
-                    className="text-lg font-bold mb-2"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                  >
-                    {title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                    {description}
-                  </p>
-                </div>
-              </FadeUp>
-            ))}
+      <section className="inner-section">
+        <div className="inner-shell service-process-grid">
+          <SectionIntro
+            eyebrow="How the work feels"
+            title="Clear at every step."
+            description="You should never have to wonder what we are building, why it matters, or what happens after launch."
+          />
+          <div className="service-process-list">
+            {[
+              [MessageSquare, "Listen first", "We start with the work—not the technology. What is frustrating? Repetitive? Easy to lose?"],
+              [Workflow, "Make it tangible", "A working first version arrives early, so you can react to something real instead of a slide deck."],
+              [Rocket, "Hand over confidence", "Our goal is to launch, document, explain, and stay close enough that the tool never feels like a black box."],
+            ].map(([Icon, title, copy], index) => {
+              const ProcessIcon = Icon as typeof MessageSquare;
+              return <article key={String(title)}><span>0{index + 1}</span><ProcessIcon aria-hidden="true" /><div><h3>{String(title)}</h3><p>{String(copy)}</p></div></article>;
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 relative overflow-hidden" style={{ background: "var(--bg-alt)" }}>
-        <div
-          className="brand-glow w-[500px] h-[500px] -bottom-40 left-1/2 -translate-x-1/2 opacity-20"
-          style={{ background: "var(--brand-purple)" }}
-        />
-        <div className="relative max-w-2xl mx-auto px-4 text-center">
-          <FadeUp>
-            <h2
-              className="text-3xl md:text-4xl font-bold mb-5"
-              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-            >
-              Have a project in mind?
-            </h2>
-            <p className="mb-8" style={{ color: "var(--muted)" }}>
-              The first conversation is always free — and we&apos;ll tell you honestly
-              if AI isn&apos;t the right fit.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href={contactHref} className="btn-primary">
-                Email {socials.email}
-              </a>
-              <Link href="/events" className="btn-ghost">
-                Meet us at an event
-              </Link>
-            </div>
-          </FadeUp>
+      <section className="inner-section inner-alt">
+        <div className="inner-shell nonprofit-feature">
+          <div className="nonprofit-feature-icon"><HeartHandshake aria-hidden="true" /></div>
+          <div><p className="section-kicker">Forsyth County nonprofits</p><h2>Your mission is the budget.</h2></div>
+          <div><p>Qualifying local nonprofits pay nothing. Your organization gets something useful; our students get to learn through work that matters.</p><a href={contactHref}>Tell us what would help <ArrowRight aria-hidden="true" /></a></div>
         </div>
       </section>
+
+      <PageCTA
+        variant="blueprint"
+        eyebrow="No polished brief required"
+        title={<>Start with the messy version<br />of the problem.</>}
+        description="A 30-minute conversation is enough to find out whether AI belongs in the solution. We will tell you honestly if it does not."
+        primary={{ label: "Start a conversation", href: contactHref, external: true }}
+        secondary={{ label: "Our learning roadmap", href: "/curriculum" }}
+      />
     </>
   );
 }
