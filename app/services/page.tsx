@@ -66,7 +66,7 @@ export default function ServicesPage() {
             {[
               [MessageSquare, "Listen first", "We start with the work—not the technology. What is frustrating? Repetitive? Easy to lose?"],
               [Workflow, "Make it tangible", "A working first version arrives early, so you can react to something real instead of a slide deck."],
-              [Rocket, "Hand over confidence", "We launch, document, teach, and stay close enough that the tool never feels like a black box."],
+              [Rocket, "Hand over confidence", "Our goal is to launch, document, explain, and stay close enough that the tool never feels like a black box."],
             ].map(([Icon, title, copy], index) => {
               const ProcessIcon = Icon as typeof MessageSquare;
               return <article key={String(title)}><span>0{index + 1}</span><ProcessIcon aria-hidden="true" /><div><h3>{String(title)}</h3><p>{String(copy)}</p></div></article>;
@@ -89,7 +89,7 @@ export default function ServicesPage() {
         title={<>Start with the messy version<br />of the problem.</>}
         description="A 30-minute conversation is enough to find out whether AI belongs in the solution. We will tell you honestly if it does not."
         primary={{ label: "Start a conversation", href: contactHref, external: true }}
-        secondary={{ label: "How we teach", href: "/curriculum" }}
+        secondary={{ label: "Our learning roadmap", href: "/curriculum" }}
       />
     </>
   );

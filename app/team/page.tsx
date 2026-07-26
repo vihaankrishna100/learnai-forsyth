@@ -20,7 +20,7 @@ export default function TeamPage() {
         variant="people"
         eyebrow="The people behind LearnAI"
         title={<>Students first.<br /><span>Founders second.</span></>}
-        description="We are learning while we lead, building while we teach, and trying to make something our younger selves would have wanted to join."
+        description="We are learning while we lead, sharing what we know on social media, and building the workshops we wish had existed for us."
       >
         <div className="team-polaroid-stack">
           {founders.map((founder, index) => <figure key={founder.name} className={`team-polaroid team-polaroid-${index + 1}`}><Image src={founder.image!} alt={founder.name} width={190} height={220} priority={index === 1} /><figcaption>{founder.name.split(" ")[0]}</figcaption></figure>)}
@@ -43,7 +43,7 @@ export default function TeamPage() {
       </section>
 
       <section className="team-principles">
-        <div className="inner-shell"><div><p className="section-kicker">How we try to show up</p><h2>Ambitious about the mission.<br />Uncomplicated with people.</h2></div><div className="team-principle-list"><article><Sparkles aria-hidden="true" /><div><h3>Say the clear thing</h3><p>If an explanation only works for experts, it is not finished yet.</p></div></article><article><Heart aria-hidden="true" /><div><h3>Make people feel capable</h3><p>The emotional outcome of a workshop matters as much as the technical one.</p></div></article><article><MapPin aria-hidden="true" /><div><h3>Stay close to home</h3><p>We grow by becoming genuinely useful to the Forsyth community around us.</p></div></article></div></div>
+        <div className="inner-shell"><div><p className="section-kicker">How we try to show up</p><h2>Ambitious about the mission.<br />Uncomplicated with people.</h2></div><div className="team-principle-list"><article><Sparkles aria-hidden="true" /><div><h3>Say the clear thing</h3><p>If an explanation only works for experts, it is not finished yet.</p></div></article><article><Heart aria-hidden="true" /><div><h3>Make people feel capable</h3><p>As we design the first workshop, the emotional outcome matters as much as the technical one.</p></div></article><article><MapPin aria-hidden="true" /><div><h3>Stay close to home</h3><p>We want to grow by becoming genuinely useful to the Forsyth community around us.</p></div></article></div></div>
       </section>
 
       <section className="inner-section inner-alt">

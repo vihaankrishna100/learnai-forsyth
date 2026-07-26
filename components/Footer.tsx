@@ -26,8 +26,8 @@ export function Footer() {
           </Link>
           <h2>Curiosity looks good on everyone.</h2>
           <p>
-            Free, practical AI education—made by students, shaped by our community,
-            and open to every learner in Forsyth County.
+            Free, practical AI education on social media today—with workshops and a
+            fuller curriculum being built for Forsyth County next.
           </p>
           <Link href="/join" className="footer-cta">
             Find your place here <ArrowUpRight className="w-5 h-5" aria-hidden="true" />

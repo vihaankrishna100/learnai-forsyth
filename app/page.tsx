@@ -46,9 +46,9 @@ const paths = [
   {
     number: "01",
     word: "Learn it.",
-    text: "Friendly, practical workshops that start where you are—not where a textbook thinks you should be.",
+    text: "Plain-English social posts today, with a fuller curriculum and friendly workshops being built for the months ahead.",
     href: "/curriculum",
-    link: "Explore the curriculum",
+    link: "Preview the learning roadmap",
     icon: GraduationCap,
   },
   {
@@ -110,8 +110,8 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
-              Free AI education, useful community projects, and a place to ask the
-              “obvious” questions. No hype. No gatekeeping. Just people learning together.
+              Beginner-friendly AI education on social media today, with our first
+              community workshop planned for the next few months. No hype. No gatekeeping.
             </motion.p>
 
             <motion.div
@@ -120,9 +120,9 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.28 }}
             >
-              <Link href="/curriculum" className="btn-primary btn-large">
-                Start learning <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+              <a href={socials.instagram} target="_blank" rel="noopener noreferrer" className="btn-primary btn-large">
+                Learn with us now <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
               <Link href="/about" className="btn-text">
                 Why we exist <span aria-hidden="true">↗</span>
               </Link>
@@ -196,7 +196,7 @@ export default function Home() {
             <div className="floating-note">
               <span className="note-spark">✦</span>
               <p>“Wait—I can actually do this.”</p>
-              <small>Our favorite workshop moment</small>
+              <small>The feeling we are building toward</small>
             </div>
 
             <span className="orbit-dot dot-one" aria-hidden="true" />
@@ -274,8 +274,8 @@ export default function Home() {
               fast, while practical education felt expensive, intimidating, or vague.
             </p>
             <p>
-              So we started the thing we wished existed—a welcoming place to learn the
-              basics, make real things, and help our neighbors move forward with confidence.
+              So we started building the thing we wished existed. Today that begins with
+              social content; next comes a welcoming first workshop and a fuller curriculum.
             </p>
             <div className="human-links">
               <Link href="/team" className="btn-primary">
@@ -297,8 +297,8 @@ export default function Home() {
               <h2>Start exactly where you are.</h2>
             </div>
             <p>
-              Different starting points, same promise: you’ll leave with more clarity,
-              more confidence, and something useful to try next.
+              Different starting points, one goal: build learning that gives people more
+              clarity, more confidence, and something useful to try next.
             </p>
           </Reveal>
 
@@ -318,8 +318,8 @@ export default function Home() {
           </div>
 
           <div className="impact-strip">
-            <div><strong>100%</strong><span>free programs</span></div>
-            <div><strong>4</strong><span>community audiences</span></div>
+            <div><strong>100%</strong><span>free social learning</span></div>
+            <div><strong>4</strong><span>audiences we are designing for</span></div>
             <div><strong>1</strong><span>county we call home</span></div>
             <div><strong>0</strong><span>jargon required</span></div>
           </div>
@@ -381,7 +381,7 @@ export default function Home() {
             </p>
             <div className="closing-actions">
               <Link href="/events" className="btn-light">
-                Find a workshop <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Workshops coming soon <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link href="/join" className="btn-outline-light">Join LearnAI</Link>
             </div>

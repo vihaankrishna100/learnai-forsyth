@@ -1,6 +1,6 @@
 export const socials = {
-  instagram: "https://www.instagram.com/LearnAIForsyth/",
-  instagramHandle: "@LearnAIForsyth",
+  instagram: "https://www.instagram.com/learnai.forsyth?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+  instagramHandle: "@learnai.forsyth",
   email: "learnai.forsyth@gmail.com",
 } as const;
 
@@ -43,11 +43,11 @@ export const services = [
   },
   {
     id: "training",
-    title: "Team AI Training",
-    tagline: "Bring your staff along",
+    title: "Planned Team AI Training",
+    tagline: "A future workshop format",
     description:
-      "A hands-on workshop at your office or ours — your team leaves knowing which AI tools fit your work and how to use them safely.",
-    deliverables: ["Tailored to your industry", "Live demos with your use cases", "Safe-use playbook included"],
+      "A hands-on workshop format we hope to offer after our first community pilot, shaped around useful tools and safe use.",
+    deliverables: ["Planned around your industry", "Practical use cases", "Safe-use guidance"],
     featured: false,
   },
 ] as const;
@@ -89,14 +89,13 @@ export const teamMembers = [
     linkedin: null,
   },
 ];
-
 export const pillars = [
   {
     id: "students",
     title: "Students",
     tagline: "our main focus",
     description:
-      "From middle schoolers curious about AI for the first time to high schoolers building real projects — workshops, mentorship, and a community of curious learners.",
+      "Beginner-friendly social content now, with future workshops and mentorship being designed for middle and high school students.",
     color: "blue",
   },
   {
@@ -104,7 +103,7 @@ export const pillars = [
     title: "Teachers",
     tagline: "bring AI into classrooms",
     description:
-      "Practical PD, classroom-ready AI tools, and a growing network of Forsyth educators figuring out AI together.",
+      "Future teacher sessions focused on practical tools, honest classroom questions, and responsible AI use.",
     color: "indigo",
   },
   {
@@ -112,7 +111,7 @@ export const pillars = [
     title: "Businesses",
     tagline: "partner + support",
     description:
-      "Practical sessions for local Forsyth business owners — understand AI, pick the right tools, stay competitive without the hype.",
+      "Planned practical sessions for local business owners who want to understand AI without the hype.",
     color: "purple",
   },
   {
@@ -128,11 +127,11 @@ export const pillars = [
 export const values = [
   {
     title: "Learn Together",
-    description: "No one figures AI out alone. Workshops, study groups, shared notes — we build the on-ramp as a community.",
+    description: "No one figures AI out alone. We share what we know on social media now and are building future workshops with the community in mind.",
   },
   {
     title: "Share Knowledge",
-    description: "Everything we make is free — slides, recordings, curriculum. If it helps someone, we publish it.",
+    description: "Everything we share today on social media is free. We intend to keep future lessons and workshop resources free too.",
   },
   {
     title: "Build Community",
@@ -170,11 +169,11 @@ export const openRoles = [
     title: "Workshop Volunteer",
     audience: "Students / Workshops",
     summary:
-      "Help run our in-person workshops — set up, mentor small groups, answer questions. Great for high school and college students who like AI.",
+      "Help us prepare for and eventually run our first in-person workshops—planning, setup, small-group mentoring, and beginner-friendly support.",
     looksLike: [
       "You know the basics of how an LLM works (or are learning fast)",
       "You're patient and kind with beginners",
-      "A few hours per workshop, no minimum commitment",
+      "A few hours when workshops begin, no minimum commitment",
     ],
   },
   {
@@ -196,7 +195,7 @@ export const curriculum = [
     track: "students",
     label: "For Students",
     description:
-      "A beginner-friendly path that takes you from 'what even is AI' to building a small project of your own. No coding experience needed to start.",
+      "A planned beginner-friendly path from 'what even is AI' to a small first project. No coding experience will be needed to start.",
     modules: [
       {
         id: "s1",
@@ -234,7 +233,7 @@ export const curriculum = [
     track: "teachers",
     label: "For Teachers",
     description:
-      "Classroom-ready training built around the real questions Forsyth teachers are asking us — saving time, supporting students, and staying ahead of the curve.",
+      "A planned teacher path about saving time, supporting students, and making thoughtful classroom choices around AI.",
     modules: [
       {
         id: "t1",
@@ -272,7 +271,7 @@ export const curriculum = [
     track: "businesses",
     label: "For Businesses",
     description:
-      "Practical, no-hype guidance for small and mid-sized Forsyth County businesses. Learn what AI can do for you this quarter — not five years from now.",
+      "A planned, no-hype path for small and mid-sized Forsyth County businesses focused on practical near-term uses.",
     modules: [
       {
         id: "b1",
@@ -334,12 +333,12 @@ Students graduate without understanding the tools that will define their careers
 
 We believe AI education should be:
 - **Free** — no one should be priced out of understanding the future
-- **Practical** — hands-on workshops, not just lectures
+- **Practical** — useful explanations now, with hands-on workshops planned next
 - **Local** — tailored to Forsyth County's schools, businesses, and community
 
 ## What's Next
 
-We're launching our first workshop series this spring. Whether you're a student curious about machine learning, a teacher wanting to use AI tools in your classroom, or a business owner wondering what AI can do for you — we have a seat for you.`,
+So far, LearnAI has taught through social media. We are now developing our first in-person workshop for the next few months. Whether you're a student, teacher, business owner, or simply curious, you can follow the build and help shape what comes next.`,
     tags: ["Education", "AI Literacy", "Community"],
   },
   {
@@ -368,7 +367,7 @@ An all-in-one AI platform built for educators — lesson plans, rubrics, IEP acc
 
 ## Getting Started
 
-You don't need to adopt all of these at once. Pick one, try it for a week, and see what changes. We'll be covering all of these in our upcoming Teacher Workshop series.`,
+You don't need to adopt all of these at once. Pick one, try it for a week, and see what changes. These are also topics we are considering for a future teacher workshop; no session has been scheduled yet.`,
     tags: ["Teachers", "Tools", "EdTech"],
   },
   {
@@ -399,100 +398,9 @@ Before picking a tool, ask: what tasks take the most time with the least return?
 
 Don't automate anything customer-facing until you've tested it thoroughly. AI makes mistakes, and trust is hard to rebuild.
 
-## Come to Our Workshop
+## What LearnAI Is Planning
 
-Our Business AI Workshop covers exactly this — practical, hands-on, no jargon. Register for the next session on our Events page.`,
+We hope to turn these ideas into a practical, hands-on business workshop after our first community pilot. There is no session to register for yet; the Events page shares the honest timeline.`,
     tags: ["Business", "Tools", "Beginner"],
-  },
-];
-
-export const webinars = [
-  {
-    id: 1,
-    title: "Introduction to AI: What It Is and Why It Matters",
-    date: "April 10, 2026",
-    time: "6:00 PM – 7:30 PM ET",
-    host: "Vihaan Krishna",
-    description:
-      "A beginner-friendly overview of artificial intelligence — how it works, where it's used, and why understanding it matters for students, teachers, and professionals alike.",
-    registration: "#",
-    free: true,
-  },
-  {
-    id: 2,
-    title: "AI Tools for the Modern Classroom",
-    date: "April 17, 2026",
-    time: "5:00 PM – 6:30 PM ET",
-    host: "LearnAI Forsyth Education Team",
-    description:
-      "Built for K–12 and higher-ed educators. Explore practical AI tools for lesson planning, differentiation, and student feedback — no prior tech experience needed.",
-    registration: "#",
-    free: true,
-  },
-  {
-    id: 3,
-    title: "AI for Business Owners: A Practical Workshop",
-    date: "April 24, 2026",
-    time: "6:00 PM – 7:30 PM ET",
-    host: "LearnAI Forsyth Business Team",
-    description:
-      "Learn how small and mid-sized businesses are using AI to save time, reduce costs, and serve customers better. Hands-on demos included.",
-    registration: "#",
-    free: true,
-  },
-];
-
-export const events = [
-  {
-    id: 1,
-    title: "Spring AI Workshop Series — Kick-Off",
-    date: "April 5, 2026",
-    time: "10:00 AM – 1:00 PM",
-    location: "Forsyth Central High School, Cumming, GA",
-    type: "In-Person",
-    audience: "Students (Grades 9–12)",
-    description:
-      "Our flagship in-person workshop for high school students. Build your first AI project, learn about AI careers, and connect with peers who share your curiosity.",
-    registration: "#",
-    free: true,
-  },
-  {
-    id: 2,
-    title: "Teacher Professional Development Day",
-    date: "April 12, 2026",
-    time: "9:00 AM – 3:00 PM",
-    location: "Forsyth County Schools District Office",
-    type: "In-Person",
-    audience: "K–12 Teachers",
-    description:
-      "A full-day PD session covering AI literacy, classroom integration strategies, and hands-on practice with education-specific tools. Lunch provided.",
-    registration: "#",
-    free: true,
-  },
-  {
-    id: 3,
-    title: "Business AI Roundtable",
-    date: "May 2, 2026",
-    time: "6:00 PM – 8:00 PM",
-    location: "Cumming City Center",
-    type: "In-Person",
-    audience: "Business Owners & Professionals",
-    description:
-      "A collaborative evening for Forsyth County business owners to share experiences, ask questions, and learn from peers who are already using AI in their operations.",
-    registration: "#",
-    free: true,
-  },
-  {
-    id: 4,
-    title: "Summer AI Bootcamp (Ages 13–18)",
-    date: "June 15–19, 2026",
-    time: "9:00 AM – 4:00 PM daily",
-    location: "Location TBD",
-    type: "In-Person",
-    audience: "Middle & High School Students",
-    description:
-      "A week-long intensive where students build real AI projects, learn Python basics, explore machine learning, and present their work on the final day.",
-    registration: "#",
-    free: false,
   },
 ];

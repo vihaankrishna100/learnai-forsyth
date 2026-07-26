@@ -43,8 +43,8 @@ export default function AboutPage() {
           </div>
           <div className="story-chapters">
             <article><span>01</span><h3>We noticed the gap.</h3><p>Students were using AI without understanding it. Teachers were being asked to respond without enough support. Local organizations knew AI mattered, but not where to begin.</p></article>
-            <article><span>02</span><h3>We made the first on-ramp.</h3><p>Plain-English lessons. Small workshops. Real examples. A space where “I don’t get it yet” is a perfectly good starting point.</p></article>
-            <article><span>03</span><h3>Then learning became service.</h3><p>Our students began building useful tools for nonprofits and community organizations. Learning stopped being theoretical—and started helping neighbors.</p></article>
+            <article><span>02</span><h3>We started where we could.</h3><p>Our first educational work has happened through social media: plain-English ideas, practical examples, and an invitation to keep asking questions.</p></article>
+            <article><span>03</span><h3>Now we are building the next step.</h3><p>Our first in-person workshop is planned for the next few months, while the broader curriculum remains openly in development.</p></article>
           </div>
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function AboutPage() {
         variant="story"
         eyebrow="The next chapter needs more people"
         title={<>LearnAI is still becoming.<br />Help shape what comes next.</>}
-        description="Teach a session, bring us to your school, offer a project, or simply come learn with us."
+        description="Help shape a future session, connect us with your school, offer a project, or learn with us on social media today."
         primary={{ label: "Find your place", href: "/join" }}
         secondary={{ label: "Meet the team", href: "/team" }}
       />
