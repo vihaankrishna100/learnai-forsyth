@@ -4,7 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { MotionObserver } from "@/components/MotionObserver";
+import { PageLoadMotion } from "@/components/PageLoadMotion";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -56,7 +56,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
-          <MotionObserver />
+          <PageLoadMotion />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

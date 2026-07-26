@@ -13,6 +13,7 @@ const navLinks = [
   { href: "/services", label: "Build" },
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Ideas" },
+  { href: "/team", label: "Meet our team" },
 ];
 
 export function Navbar() {
@@ -62,7 +63,7 @@ export function Navbar() {
       </nav>
 
       <div id="mobile-navigation" className={`mobile-nav ${open ? "is-open" : ""}`}>
-        {[{ href: "/", label: "Home" }, ...navLinks, { href: "/team", label: "Meet the team" }].map(
+        {[{ href: "/", label: "Home" }, ...navLinks].map(
           (link, index) => (
             <Link key={`${link.href}-${index}`} href={link.href}>
               <span>{String(index + 1).padStart(2, "0")}</span>
