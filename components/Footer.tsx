@@ -1,57 +1,77 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Camera } from "lucide-react";
+import { Mail, ArrowRight } from "lucide-react";
+import { InstagramIcon } from "./InstagramIcon";
+import { socials } from "@/lib/data";
 
 export function Footer() {
   return (
-    <footer className="bg-gray-950 text-gray-400 border-t border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer
+      className="border-t"
+      style={{ background: "var(--bg-alt)", borderColor: "var(--border)" }}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+          {/* Brand col */}
           <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <Image src="/logo-la.svg" alt="LearnAI" width={36} height={36} className="rounded-lg" />
-              <span className="font-extrabold text-white text-lg tracking-tight">
+            <div className="flex items-center gap-2.5 mb-5">
+              <Image
+                src="/logo-mark.png"
+                alt="LearnAI logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-lg bg-white"
+              />
+              <span
+                className="font-bold text-base tracking-tight"
+                style={{ color: "var(--foreground)", fontFamily: "var(--font-display)" }}
+              >
                 Learn<span className="brand-gradient-text">AI</span>
-                <span className="ml-1 text-gray-400 font-medium text-sm">Forsyth</span>
+                <span className="ml-1 text-sm font-medium" style={{ color: "var(--muted)" }}>
+                  Forsyth
+                </span>
               </span>
             </div>
-            <p className="text-sm leading-relaxed max-w-xs">
-              Free, student-led AI education for Forsyth County. Less jargon. More clarity.
+            <p className="text-sm leading-relaxed max-w-xs" style={{ color: "var(--muted)" }}>
+              Free, student-led AI education and AI builds for Forsyth County.
+              Less jargon. More clarity.
             </p>
-            <div className="flex items-center gap-3 mt-5">
+            <div className="flex items-center gap-4 mt-6">
               <a
-                href="https://instagram.com/LearnAIForsyth"
+                href={socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-                title="Camera"
+                className="link-muted inline-flex items-center gap-2 text-sm font-medium"
+                aria-label={`Instagram ${socials.instagramHandle}`}
               >
-                <Camera className="w-5 h-5" />
+                <InstagramIcon className="w-5 h-5" />
+                {socials.instagramHandle}
               </a>
               <a
-                href="mailto:learnai.forsyth@gmail.com"
-                className="hover:text-white transition-colors"
-                title="Email"
+                href={`mailto:${socials.email}`}
+                className="link-muted"
+                aria-label="Email"
               >
                 <Mail className="w-5 h-5" />
               </a>
             </div>
           </div>
 
+          {/* Pages */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Pages</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="section-label mb-5">Pages</h4>
+            <ul className="space-y-3 text-sm">
               {[
                 ["Home", "/"],
                 ["About", "/about"],
+                ["Services", "/services"],
                 ["Curriculum", "/curriculum"],
-                ["Webinars", "/webinars"],
                 ["Events", "/events"],
                 ["Blog", "/blog"],
                 ["Team", "/team"],
               ].map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-white transition-colors">
+                  <Link href={href} className="link-muted">
                     {label}
                   </Link>
                 </li>
@@ -59,42 +79,44 @@ export function Footer() {
             </ul>
           </div>
 
+          {/* Get Involved */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Get Involved</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/events" className="hover:text-white transition-colors">
-                  Attend a Workshop
-                </Link>
-              </li>
-              <li>
-                <Link href="/webinars" className="hover:text-white transition-colors">
-                  Join a Webinar
-                </Link>
-              </li>
-              <li>
-                <Link href="/join" className="hover:text-white transition-colors">
-                  Join the Team
-                </Link>
-              </li>
+            <h4 className="section-label mb-5">Work With Us</h4>
+            <ul className="space-y-3 text-sm">
+              {[
+                ["Request a Build", "/services"],
+                ["Attend a Workshop", "/events"],
+                ["Join a Webinar", "/webinars"],
+                ["Join the Team", "/join"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} className="link-muted">
+                    {label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <a
-                  href="mailto:learnai.forsyth@gmail.com?subject=Sponsorship%20%E2%80%94%20LearnAI%20Forsyth"
-                  className="hover:text-white transition-colors"
+                  href={`mailto:${socials.email}?subject=Sponsorship%20%E2%80%94%20LearnAI%20Forsyth`}
+                  className="link-muted"
                 >
                   Sponsor / Partner
                 </a>
               </li>
-              <li>
-                <a href="mailto:learnai.forsyth@gmail.com" className="hover:text-white transition-colors">
-                  Contact
-                </a>
-              </li>
             </ul>
+
+            <div className="mt-8">
+              <Link href="/events" className="btn-primary text-sm py-2.5 px-5">
+                Register Free <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-gray-800 text-sm text-center">
+        <div
+          className="mt-12 pt-6 border-t text-sm text-center"
+          style={{ borderColor: "var(--border)", color: "var(--muted)" }}
+        >
           © {new Date().getFullYear()} LearnAI Forsyth · A free, student-led AI education initiative.
         </div>
       </div>

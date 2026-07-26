@@ -45,11 +45,11 @@ export default function AboutPage() {
         <div className="absolute inset-0 brand-grid pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center text-white">
           <Image
-            src="/logo-la.svg"
+            src="/logo-mark.png"
             alt="LearnAI"
             width={56}
             height={56}
-            className="mx-auto mb-6 rounded-xl"
+            className="mx-auto mb-6 rounded-xl bg-white"
           />
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
             About LearnAI

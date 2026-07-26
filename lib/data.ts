@@ -1,3 +1,57 @@
+export const socials = {
+  instagram: "https://www.instagram.com/LearnAIForsyth/",
+  instagramHandle: "@LearnAIForsyth",
+  email: "learnai.forsyth@gmail.com",
+} as const;
+
+export const services = [
+  {
+    id: "chatbots",
+    title: "Custom AI Chatbots",
+    tagline: "Answer questions 24/7",
+    description:
+      "A chatbot trained on your business or nonprofit — your FAQs, your services, your voice. Embedded on your website or shared as a link, so customers and community members get answers instantly.",
+    deliverables: ["Trained on your docs & FAQs", "Embedded on your site or standalone", "Handoff guide + tune-ups"],
+    featured: true,
+  },
+  {
+    id: "dashboards",
+    title: "Dashboards & Analytics",
+    tagline: "Your numbers, one screen",
+    description:
+      "Sales, donations, volunteers, inventory — pulled out of spreadsheets and into a live dashboard your whole team can read at a glance.",
+    deliverables: ["Connects to your sheets & tools", "Live charts and KPIs", "Works on phone and desktop"],
+    featured: false,
+  },
+  {
+    id: "resume-builder",
+    title: "AI Resume Builder",
+    tagline: "Career tools that scale",
+    description:
+      "An AI-powered resume and cover-letter builder for workforce programs, career centers, and student groups — help more people apply with less staff time.",
+    deliverables: ["Guided resume drafting", "Tailors to each job posting", "Built for program cohorts"],
+    featured: false,
+  },
+  {
+    id: "automation",
+    title: "Workflow Automation",
+    tagline: "Stop doing it by hand",
+    description:
+      "Intake forms that route themselves, email follow-ups that send themselves, monthly reports that write themselves. We automate the busywork.",
+    deliverables: ["Form & email automation", "Auto-generated reports", "Connects the tools you already use"],
+    featured: false,
+  },
+  {
+    id: "training",
+    title: "Team AI Training",
+    tagline: "Bring your staff along",
+    description:
+      "A hands-on workshop at your office or ours — your team leaves knowing which AI tools fit your work and how to use them safely.",
+    deliverables: ["Tailored to your industry", "Live demos with your use cases", "Safe-use playbook included"],
+    featured: false,
+  },
+] as const;
+
 export const teamMembers = [
   {
     name: "Vihaan Krishna",

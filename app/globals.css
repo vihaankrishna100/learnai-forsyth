@@ -1,56 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── LearnAI dark-first brand tokens ── */
+  --background:    #06060F;
+  --foreground:    #E8E6FF;
+  --bg-alt:        #0C0A1E;
+  --bg-surf:       #110F28;
+  --card:          #15122E;
+  --card-hov:      #1C1940;
+  --muted:         #7A7A9D;
+  --border:        rgba(139,114,255,0.18);
+  --border-strong: rgba(139,114,255,0.35);
 
-  /* LearnAI brand tokens — derived from IG slideshow */
-  --brand-blue: #3b82f6;
-  --brand-blue-deep: #2563eb;
-  --brand-indigo: #6366f1;
-  --brand-purple: #8b5cf6;
-  --brand-purple-deep: #7c3aed;
-  --brand-navy: #0f172a;
-  --brand-lavender: #f4f1fa;
-  --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-  --brand-gradient-hero: linear-gradient(
-    135deg,
-    #2563eb 0%,
-    #6366f1 50%,
-    #7c3aed 100%
-  );
+  /* Accent palette */
+  --brand-purple:  #8B72FF;
+  --brand-pink:    #E879F9;
+  --brand-blue:    #60A5FA;
+  --brand-green:   #34D399;
+
+  /* Gradients */
+  --brand-gradient:      linear-gradient(135deg, #8B72FF 0%, #E879F9 100%);
+  --brand-gradient-hero: linear-gradient(160deg, #06060F 0%, #0C0A1E 100%);
+  --brand-gradient-cta:  linear-gradient(135deg, #0F0C24 0%, #180C30 50%, #0A0818 100%);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-blue-deep: var(--brand-blue-deep);
-  --color-brand-indigo: var(--brand-indigo);
+  --color-background:   var(--background);
+  --color-foreground:   var(--foreground);
   --color-brand-purple: var(--brand-purple);
-  --color-brand-purple-deep: var(--brand-purple-deep);
-  --color-brand-navy: var(--brand-navy);
-  --color-brand-lavender: var(--brand-lavender);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-.dark {
-  --background: #030712;
-  --foreground: #f9fafb;
+  --color-brand-pink:   var(--brand-pink);
+  --color-brand-blue:   var(--brand-blue);
+  --color-brand-green:  var(--brand-green);
+  --font-sans: var(--font-jakarta, system-ui, sans-serif);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans, system-ui, sans-serif);
+  font-family: var(--font-jakarta, system-ui, sans-serif);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display, var(--font-jakarta, system-ui, sans-serif));
+  letter-spacing: -0.02em;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Branded utilities */
+/* ── Branded text ── */
 .brand-gradient-text {
   background: var(--brand-gradient);
   -webkit-background-clip: text;
@@ -58,17 +57,175 @@ html {
   color: transparent;
 }
 
-.brand-gradient-bg {
-  background: var(--brand-gradient);
+.brand-gradient-bg   { background: var(--brand-gradient); }
+.brand-gradient-hero { background: var(--brand-gradient-hero); }
+.brand-gradient-cta  { background: var(--brand-gradient-cta); }
+
+/* ── Card surface ── */
+.brand-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.brand-card:hover {
+  background: var(--card-hov);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
-.brand-gradient-hero {
-  background: var(--brand-gradient-hero);
-}
-
-/* Subtle dotted grid for hero backgrounds */
+/* ── Dot grid overlay ── */
 .brand-grid {
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(139,114,255,0.10) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+/* ── Glow blob ── */
+.brand-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+}
+
+/* ── Section surfaces ── */
+.text-muted  { color: var(--muted); }
+.bg-surf     { background: var(--bg-surf); }
+.bg-alt      { background: var(--bg-alt); }
+.bg-card     { background: var(--card); }
+
+/* ── Pill badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: rgba(139,114,255,0.08);
+  color: var(--brand-purple);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Primary button ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--brand-gradient);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 0.75rem;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ── Ghost button ── */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: rgba(139,114,255,0.08);
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-ghost:hover { background: rgba(139,114,255,0.15); border-color: var(--border-strong); transform: translateY(-1px); }
+
+/* ── Section label ── */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-purple);
+}
+
+/* ── Hover-to-foreground link ── */
+.link-muted {
+  color: var(--muted);
+  transition: color 0.18s;
+}
+.link-muted:hover { color: var(--foreground); }
+
+.link-purple {
+  color: var(--brand-purple);
+  transition: color 0.18s;
+}
+.link-purple:hover { color: var(--foreground); }
+
+/* ── Focus visibility ── */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--brand-purple);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* ── Service card (Linear-style top glow on hover) ── */
+.service-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,114,255,0.7), rgba(232,121,249,0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.service-card::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 120px;
+  background: radial-gradient(ellipse at center, rgba(139,114,255,0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.service-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px -12px rgba(139,114,255,0.25);
+}
+.service-card:hover::before,
+.service-card:hover::after { opacity: 1; }
+
+/* ── Checklist tick ── */
+.tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 9999px;
+  background: rgba(52,211,153,0.14);
+  color: var(--brand-green);
+  flex-shrink: 0;
+}
+
+/* ── Instagram gradient chip ── */
+.ig-gradient {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 }

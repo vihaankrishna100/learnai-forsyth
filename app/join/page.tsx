@@ -164,7 +164,7 @@ export default function JoinPage() {
               Read more about LearnAI
             </Link>
             <a
-              href="https://instagram.com/LearnAIForsyth"
+              href="https://www.instagram.com/LearnAIForsyth/"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 brand-gradient-bg text-white font-semibold rounded-xl hover:opacity-90 transition-opacity"

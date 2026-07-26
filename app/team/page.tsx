@@ -38,11 +38,11 @@ export default function TeamPage() {
         <div className="absolute inset-0 brand-grid pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 text-center text-white">
           <Image
-            src="/logo-la.svg"
+            src="/logo-mark.png"
             alt="LearnAI"
             width={56}
             height={56}
-            className="mx-auto mb-6 rounded-xl"
+            className="mx-auto mb-6 rounded-xl bg-white"
           />
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Meet the Team</h1>
           <p className="text-lg text-blue-100 max-w-xl mx-auto">
