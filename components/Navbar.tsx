@@ -25,13 +25,16 @@ export function Navbar() {
     <header className="site-header">
       <nav className="site-nav" aria-label="Primary navigation">
         <Link href="/" className="nav-brand" aria-label="LearnAI Forsyth home">
-          <span className="nav-mark">
-            <Image src="/logo-mark.png" alt="" width={38} height={38} priority />
+          <span className="nav-lockup">
+            <Image
+              src="/logo-lockup.png"
+              alt="LearnAI"
+              width={142}
+              height={40}
+              priority
+            />
           </span>
-          <span className="nav-wordmark">
-            Learn<span>AI</span>
-            <small>Forsyth</small>
-          </span>
+          <span className="nav-county">Forsyth</span>
         </Link>
 
         <div className="nav-links" aria-label="Main pages">

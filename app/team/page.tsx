@@ -1,152 +1,61 @@
-import Link from "next/link";
 import Image from "next/image";
-import { teamMembers, socials } from "@/lib/data";
-import { TeamAvatar } from "@/components/TeamAvatar";
-import { Mail, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Heart, Mail, MapPin, Sparkles } from "lucide-react";
+import { socials, teamMembers } from "@/lib/data";
+import { PageCTA, PageHero, SectionIntro } from "@/components/InnerPage";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Our Team — LearnAI Forsyth",
+export const metadata: Metadata = {
+  title: "Meet the team",
+  description: "Meet the students building LearnAI Forsyth and the welcoming AI education community around it.",
 };
 
 export default function TeamPage() {
-  const founders = teamMembers.filter((m) => m.role === "Co-Founder");
-  const openRoles = teamMembers.filter((m) => m.name === "Open Position");
+  const founders = teamMembers.filter((member) => member.role === "Co-Founder");
+  const openPositions = teamMembers.filter((member) => member.name === "Open Position");
 
   return (
     <>
-      {/* Header */}
-      <section className="relative overflow-hidden" style={{ background: "var(--background)" }}>
-        <div className="absolute inset-0 brand-grid pointer-events-none opacity-60" />
-        <div
-          className="brand-glow w-[500px] h-[500px] -top-40 left-1/3 opacity-15"
-          style={{ background: "var(--brand-purple)" }}
-        />
-        <div className="relative max-w-4xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-20 text-center">
-          <Image
-            src="/logo-mark.png"
-            alt="LearnAI"
-            width={56}
-            height={56}
-            className="mx-auto mb-6 rounded-xl bg-white"
-          />
-          <h1
-            className="text-4xl md:text-5xl font-bold mb-4"
-            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-          >
-            Meet the Team
-          </h1>
-          <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--muted)" }}>
-            A student-led team in Forsyth County making AI feel approachable.
-            We&apos;re just getting started.
-          </p>
+      <PageHero
+        eyebrow="The people behind LearnAI"
+        title={<>Students first.<br /><span>Founders second.</span></>}
+        description="We are learning while we lead, building while we teach, and trying to make something our younger selves would have wanted to join."
+      >
+        <div className="team-polaroid-stack">
+          {founders.map((founder, index) => <figure key={founder.name} className={`team-polaroid team-polaroid-${index + 1}`}><Image src={founder.image!} alt={founder.name} width={190} height={220} priority={index === 1} /><figcaption>{founder.name.split(" ")[0]}</figcaption></figure>)}
+          <span className="team-stack-note">built together ↗</span>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Founders */}
-      <section className="py-20" style={{ background: "var(--bg-alt)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="section-label mb-3">Founders</div>
-            <h2
-              className="text-3xl md:text-4xl font-bold"
-              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-            >
-              The people behind <span className="brand-gradient-text">LearnAI</span>
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {founders.map((member) => (
-              <div key={member.name} className="brand-card p-8 text-center">
-                <TeamAvatar name={member.name} image={member.image} />
-                <h3
-                  className="text-lg font-bold mb-1"
-                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                >
-                  {member.name}
-                </h3>
-                <p
-                  className="text-xs font-semibold uppercase tracking-wider mb-4"
-                  style={{ color: "var(--brand-purple)" }}
-                >
-                  {member.role}
-                </p>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                  {member.bio}
-                </p>
-              </div>
+      <section className="inner-section">
+        <div className="inner-shell">
+          <SectionIntro eyebrow="Co-founders" title="Three students. One shared itch." description="We kept seeing people either overwhelmed by AI or oversold on it. LearnAI is our attempt to build a more honest middle." />
+          <div className="founder-editorial-grid">
+            {founders.map((founder, index) => (
+              <article key={founder.name}>
+                <div className="founder-editorial-photo"><Image src={founder.image!} alt={founder.name} width={390} height={470} sizes="(max-width: 720px) 100vw, 33vw" /><span>0{index + 1}</span></div>
+                <p>{founder.role}</p><h2>{founder.name}</h2><p>{founder.bio}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Open roles */}
-      <section className="py-20" style={{ background: "var(--background)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="section-label mb-3">Hiring</div>
-            <h2
-              className="text-3xl font-bold"
-              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-            >
-              Roles we&apos;re looking to fill
-            </h2>
-          </div>
+      <section className="team-principles">
+        <div className="inner-shell"><div><p className="section-kicker">How we try to show up</p><h2>Ambitious about the mission.<br />Uncomplicated with people.</h2></div><div className="team-principle-list"><article><Sparkles aria-hidden="true" /><div><h3>Say the clear thing</h3><p>If an explanation only works for experts, it is not finished yet.</p></div></article><article><Heart aria-hidden="true" /><div><h3>Make people feel capable</h3><p>The emotional outcome of a workshop matters as much as the technical one.</p></div></article><article><MapPin aria-hidden="true" /><div><h3>Stay close to home</h3><p>We grow by becoming genuinely useful to the Forsyth community around us.</p></div></article></div></div>
+      </section>
 
-          <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-            {openRoles.map((member) => (
-              <div
-                key={member.role}
-                className="rounded-2xl p-8 text-center border border-dashed"
-                style={{ borderColor: "var(--border-strong)", background: "rgba(139,114,255,0.03)" }}
-              >
-                <TeamAvatar name={member.name} image={member.image} />
-                <h3
-                  className="text-lg font-bold mb-3"
-                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-                >
-                  {member.role}
-                </h3>
-                <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--muted)" }}>
-                  {member.bio}
-                </p>
-                <Link href="/join" className="btn-ghost text-sm py-2.5 px-5">
-                  <Mail className="w-4 h-4" />
-                  Apply
-                </Link>
-              </div>
-            ))}
+      <section className="inner-section inner-alt">
+        <div className="inner-shell">
+          <SectionIntro eyebrow="There is room at the table" title="The team is not finished." description="We are looking for people who can bring experience, care, and a perspective our founding team does not have yet." />
+          <div className="team-open-grid">
+            {openPositions.map((position, index) => <article key={position.role}><span>Open / 0{index + 1}</span><h3>{position.role}</h3><p>{position.bio}</p><Link href="/join">See the role <ArrowRight aria-hidden="true" /></Link></article>)}
+            <article className="team-open-wildcard"><Mail aria-hidden="true" /><h3>Something we did not think of?</h3><p>Good teams are shaped by the people who raise their hand before a perfect title exists.</p><a href={`mailto:${socials.email}?subject=I%20want%20to%20help%20LearnAI`}>Introduce yourself <ArrowRight aria-hidden="true" /></a></article>
           </div>
         </div>
       </section>
 
-      {/* Join CTA */}
-      <section className="py-20 relative overflow-hidden" style={{ background: "var(--bg-alt)" }}>
-        <div
-          className="brand-glow w-[400px] h-[400px] -bottom-32 left-1/2 -translate-x-1/2 opacity-20"
-          style={{ background: "var(--brand-purple)" }}
-        />
-        <div className="relative max-w-2xl mx-auto px-4 text-center">
-          <h2
-            className="text-3xl font-bold mb-4"
-            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
-          >
-            Want to join us?
-          </h2>
-          <p className="mb-8" style={{ color: "var(--muted)" }}>
-            We&apos;re always looking for volunteers, educators, and community members
-            in Forsyth County.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/join" className="btn-primary">
-              See open roles <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a href={`mailto:${socials.email}`} className="btn-ghost">
-              Email us
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageCTA eyebrow="A small team can start it" title={<>A community is what<br />makes it last.</>} description="Volunteer, teach, organize, create, or simply help us reach someone who needs a friendlier way into AI." primary={{ label: "Explore open roles", href: "/join" }} secondary={{ label: "Read our story", href: "/about" }} />
     </>
   );
 }

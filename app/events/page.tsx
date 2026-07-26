@@ -1,113 +1,81 @@
-import { events } from "@/lib/data";
-import { Calendar, MapPin, Users, ArrowRight, Clock } from "lucide-react";
+import { events, socials } from "@/lib/data";
+import { ArrowRight, Calendar, Clock, MapPin, School, Sparkles, Users } from "lucide-react";
+import { PageCTA, PageHero, SectionIntro } from "@/components/InnerPage";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Events — LearnAI Forsyth",
+export const metadata: Metadata = {
+  title: "Events",
+  description: "Hands-on LearnAI workshops, community sessions, and learning programs in Forsyth County, Georgia.",
 };
+
+const interestHref = `mailto:${socials.email}?subject=Keep%20me%20posted%20about%20LearnAI%20events`;
 
 export default function EventsPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-gradient-to-br from-purple-600 to-indigo-700 dark:from-purple-900 dark:to-indigo-950 py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center text-white">
-          <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-6">
-            <Calendar className="w-8 h-8 text-white" />
+      <PageHero
+        eyebrow="Learn in the room with us"
+        title={<>Questions welcome.<br /><span>Laptops optional.</span></>}
+        description="Our events are built for participation, not passive listening. Expect plain language, real examples, and enough space to try things yourself."
+      >
+        <div className="event-ticket-card">
+          <div className="ticket-punch ticket-punch-one" /><div className="ticket-punch ticket-punch-two" />
+          <p>Next LearnAI season</p><h3>Community workshops<br />are being planned.</h3>
+          <div className="ticket-details"><span><MapPin aria-hidden="true" /> Forsyth County</span><span><Users aria-hidden="true" /> Beginners welcome</span><span><Sparkles aria-hidden="true" /> Free programs</span></div>
+          <a href={interestHref}>Get the first invite <ArrowRight aria-hidden="true" /></a>
+        </div>
+      </PageHero>
+
+      <section className="inner-section">
+        <div className="inner-shell">
+          <SectionIntro
+            eyebrow="The kinds of rooms we create"
+            title={<>Not lectures.<br /><span className="brand-gradient-text">Shared working sessions.</span></>}
+            description="We design every format around a specific group and a useful outcome."
+          />
+          <div className="event-format-grid">
+            {[
+              [School, "Student build labs", "A first AI project, made alongside peers and mentors. Messy drafts encouraged."],
+              [Users, "Teacher working sessions", "Classroom-ready tools, honest policy conversations, and time to test before adopting."],
+              [Sparkles, "Community roundtables", "A jargon-free place for nonprofits, families, and local leaders to ask what AI means for their work."],
+            ].map(([Icon, title, copy], index) => {
+              const EventIcon = Icon as typeof School;
+              return <article key={String(title)}><span>0{index + 1}</span><EventIcon aria-hidden="true" /><h3>{String(title)}</h3><p>{String(copy)}</p></article>;
+            })}
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Upcoming Events</h1>
-          <p className="text-lg text-purple-100 max-w-xl mx-auto">
-            In-person workshops, bootcamps, and roundtables across Forsyth County. All free to attend.
-          </p>
         </div>
       </section>
 
-      {/* Events List */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-8">
-            {events.map((event) => (
-              <div
-                key={event.id}
-                className="bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 hover:shadow-lg transition-shadow"
-              >
-                {/* Color bar */}
-                <div className="h-1 bg-gradient-to-r from-blue-500 to-indigo-600" />
-                <div className="p-6 md:p-8">
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      event.type === "In-Person"
-                        ? "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400"
-                        : "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400"
-                    }`}>
-                      {event.type}
-                    </span>
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
-                      {event.audience}
-                    </span>
-                    {event.free ? (
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-400">
-                        Free
-                      </span>
-                    ) : (
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                        Paid
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">{event.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">{event.description}</p>
-
-                  <div className="grid sm:grid-cols-3 gap-4 mb-6">
-                    <div className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <Calendar className="w-4 h-4 mt-0.5 text-blue-500 flex-shrink-0" />
-                      <div>
-                        <div className="font-medium text-gray-900 dark:text-white">{event.date}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <Clock className="w-4 h-4 mt-0.5 text-blue-500 flex-shrink-0" />
-                      <div>
-                        <div className="font-medium text-gray-900 dark:text-white">{event.time}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <MapPin className="w-4 h-4 mt-0.5 text-blue-500 flex-shrink-0" />
-                      <div>
-                        <div className="font-medium text-gray-900 dark:text-white">{event.location}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <a
-                    href={event.registration}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-sm transition-colors"
-                  >
-                    Register {event.free ? "Free" : "Now"} <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
+      <section className="inner-section inner-alt">
+        <div className="inner-shell">
+          <SectionIntro
+            eyebrow="Our 2026 pilot season"
+            title="What we set out to test"
+            description="These early program concepts shaped the formats we are refining now. Dates are preserved here as part of the story—not as active registrations."
+          />
+          <div className="event-archive-list">
+            {events.map((event, index) => (
+              <article key={event.id}>
+                <div className="archive-index">{String(index + 1).padStart(2, "0")}</div>
+                <div className="archive-main"><div><span>{event.type}</span><span>{event.audience}</span></div><h3>{event.title}</h3><p>{event.description}</p></div>
+                <div className="archive-details"><span><Calendar aria-hidden="true" /> {event.date}</span><span><Clock aria-hidden="true" /> {event.time}</span><span><MapPin aria-hidden="true" /> {event.location}</span></div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Suggest an Event */}
-      <section className="py-16 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <Users className="w-10 h-10 text-blue-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Want a workshop at your school or office?</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-xl mx-auto">
-            We can bring a custom workshop to your school, business, or organization. Free for qualifying institutions.
-          </p>
-          <a
-            href="mailto:workshops@learnai-forsyth.org"
-            className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors"
-          >
-            Request a Workshop
-          </a>
-        </div>
+      <section className="host-workshop-band">
+        <div className="inner-shell"><div><p className="section-kicker">Bring LearnAI to your people</p><h2>Your room. Your questions.<br />A workshop shaped around both.</h2></div><div><p>Schools, libraries, nonprofits, and community groups can request a tailored session. Tell us who is coming and what they are curious about.</p><a href={`mailto:${socials.email}?subject=Workshop%20request`}>Request a workshop <ArrowRight aria-hidden="true" /></a></div></div>
       </section>
+
+      <PageCTA
+        eyebrow="We are planning the next calendar"
+        title={<>Be the first to know<br />when a new seat opens.</>}
+        description="Send us a quick note and tell us whether you are a student, educator, parent, nonprofit, or simply curious."
+        primary={{ label: "Join the event list", href: interestHref, external: true }}
+        secondary={{ label: "Learn online", href: "/webinars" }}
+      />
     </>
   );
 }

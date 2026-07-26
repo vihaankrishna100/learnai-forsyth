@@ -1,114 +1,69 @@
-import { webinars } from "@/lib/data";
-import { Video, Clock, User, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, Clock, Headphones, MessageCircle, Play, Radio, User, Video } from "lucide-react";
+import { socials, webinars } from "@/lib/data";
+import { PageCTA, PageHero, SectionIntro } from "@/components/InnerPage";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Webinars — LearnAI Forsyth",
+export const metadata: Metadata = {
+  title: "Learn online",
+  description: "Free, beginner-friendly LearnAI webinars and online learning sessions for the Forsyth community.",
 };
+
+const listHref = `mailto:${socials.email}?subject=LearnAI%20online%20session%20updates`;
 
 export default function WebinarsPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-gradient-to-br from-blue-600 to-cyan-600 dark:from-blue-900 dark:to-cyan-950 py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center text-white">
-          <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-6">
-            <Video className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Online Webinars</h1>
-          <p className="text-lg text-blue-100 max-w-xl mx-auto">
-            Join live from anywhere. All webinars are free, interactive, and built for real people — not tech experts.
-          </p>
+      <PageHero
+        eyebrow="Learn online"
+        title={<>Come as you are.<br /><span>Leave with something useful.</span></>}
+        description="Short, live sessions for people who want clarity without another three-hour video or a tab full of unexplained acronyms."
+      >
+        <div className="webinar-player-card">
+          <div className="player-window"><div className="player-wave" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /></div><span className="player-play" aria-hidden="true"><Play /></span></div>
+          <div className="player-meta"><span>LearnAI live</span><strong>AI, explained like a person.</strong><small>Questions stay on. Jargon stays off.</small></div>
         </div>
-      </section>
+      </PageHero>
 
-      {/* How it Works */}
-      <section className="py-14 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-3 gap-8 text-center">
+      <section className="inner-section">
+        <div className="inner-shell">
+          <SectionIntro eyebrow="What live feels like" title="More conversation than broadcast." description="Every session is designed around participation, so you can test an idea while someone is there to help." />
+          <div className="online-promise-grid">
             {[
-              { step: "1", title: "Register Free", desc: "Click the register button for your chosen webinar. No account required." },
-              { step: "2", title: "Get the Link", desc: "You'll receive a Zoom link via email before the webinar starts." },
-              { step: "3", title: "Join & Learn", desc: "Attend live, ask questions, and leave with practical knowledge." },
-            ].map(({ step, title, desc }) => (
-              <div key={step} className="flex flex-col items-center">
-                <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-3">
-                  {step}
-                </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{title}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{desc}</p>
-              </div>
-            ))}
+              [Radio, "Live and focused", "One clear topic, one useful outcome, and no hour-long preamble."],
+              [MessageCircle, "Questions encouraged", "Ask the basic thing, the specific thing, or the thing everyone else is quietly wondering."],
+              [Headphones, "Replay-friendly", "When recordings are available, registered learners get a link and a simple recap."],
+            ].map(([Icon, title, copy], index) => { const OnlineIcon = Icon as typeof Radio; return <article key={String(title)}><span>0{index + 1}</span><OnlineIcon aria-hidden="true" /><h3>{String(title)}</h3><p>{String(copy)}</p></article>; })}
           </div>
         </div>
       </section>
 
-      {/* Webinar List */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">Upcoming Webinars</h2>
-          <div className="space-y-6">
-            {webinars.map((webinar) => (
-              <div
-                key={webinar.id}
-                className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 hover:shadow-md transition-shadow"
-              >
-                <div className="flex flex-col md:flex-row md:items-start gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-14 h-14 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center">
-                      <Video className="w-7 h-7 text-blue-600 dark:text-blue-400" />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-3 flex-wrap">
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400">
-                        Free
-                      </span>
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400">
-                        Online
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{webinar.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">{webinar.description}</p>
-                    <div className="flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400 mb-5">
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="w-4 h-4" />
-                        {webinar.date} · {webinar.time}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <User className="w-4 h-4" />
-                        Hosted by {webinar.host}
-                      </span>
-                    </div>
-                    <a
-                      href={webinar.registration}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-sm transition-colors"
-                    >
-                      Register Now <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+      <section className="inner-section inner-alt">
+        <div className="inner-shell">
+          <SectionIntro eyebrow="From the first LearnAI season" title="Sessions that shaped the series" description="Our pilot webinars helped us learn what students, teachers, and local organizations wanted explained next. New dates are being planned." />
+          <div className="webinar-library">
+            {webinars.map((webinar, index) => (
+              <article key={webinar.id}>
+                <div className="webinar-library-icon"><Video aria-hidden="true" /><span>0{index + 1}</span></div>
+                <div className="webinar-library-copy"><div><span>Free</span><span>Pilot session</span></div><h3>{webinar.title}</h3><p>{webinar.description}</p><footer><span><Clock aria-hidden="true" /> {webinar.date} · {webinar.time}</span><span><User aria-hidden="true" /> {webinar.host}</span></footer></div>
+              </article>
             ))}
           </div>
+          <div className="webinar-status-note"><span>New calendar in progress</span><p>We would rather announce real sessions than fill this page with placeholder dates. Join the update list and we will send the next one when it is ready.</p><a href={listHref}>Keep me posted <ArrowRight aria-hidden="true" /></a></div>
         </div>
       </section>
 
-      {/* Can't Make It */}
-      <section className="py-16 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Can't make a live session?</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Sign up anyway — registered attendees receive a recording link after the webinar ends.
-          </p>
-          <a
-            href="mailto:hello@learnai-forsyth.org"
-            className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors"
-          >
-            Contact Us About Recordings
-          </a>
-        </div>
+      <section className="online-bridge">
+        <div className="inner-shell"><div><p className="section-kicker">Prefer learning at your own pace?</p><h2>The curriculum never closes.</h2></div><p>Use the same plain-English learning paths whenever you have time, then bring the questions to a live session later.</p><Link href="/curriculum">Explore the curriculum <ArrowRight aria-hidden="true" /></Link></div>
       </section>
+
+      <PageCTA
+        eyebrow="Next session, straight to your inbox"
+        title={<>No spam. Just a note<br />when we are going live.</>}
+        description="Tell us what you want to learn and we may turn it into an upcoming session."
+        primary={{ label: "Join online updates", href: listHref, external: true }}
+        secondary={{ label: "See in-person events", href: "/events" }}
+      />
     </>
   );
 }
