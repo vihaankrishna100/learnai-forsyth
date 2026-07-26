@@ -1,42 +1,27 @@
 import Link from "next/link";
 import Image from "next/image";
-import { teamMembers } from "@/lib/data";
-import { ExternalLink, Mail, Plus } from "lucide-react";
+import { teamMembers, socials } from "@/lib/data";
+import { TeamAvatar } from "@/components/TeamAvatar";
+import { Mail, ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Our Team — LearnAI Forsyth",
 };
 
-function Avatar({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2);
-  const isOpen = name === "Open Position";
-
-  if (isOpen) {
-    return (
-      <div className="w-24 h-24 rounded-full bg-gray-100 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center mx-auto mb-5">
-        <Plus className="w-8 h-8 text-gray-400" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-5">
-      <span className="text-white text-2xl font-bold">{initials}</span>
-    </div>
-  );
-}
-
 export default function TeamPage() {
+  const founders = teamMembers.filter((m) => m.role === "Co-Founder");
+  const openRoles = teamMembers.filter((m) => m.name === "Open Position");
+
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden brand-gradient-hero py-20">
-        <div className="absolute inset-0 brand-grid pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-4 text-center text-white">
+      <section className="relative overflow-hidden" style={{ background: "var(--background)" }}>
+        <div className="absolute inset-0 brand-grid pointer-events-none opacity-60" />
+        <div
+          className="brand-glow w-[500px] h-[500px] -top-40 left-1/3 opacity-15"
+          style={{ background: "var(--brand-purple)" }}
+        />
+        <div className="relative max-w-4xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-20 text-center">
           <Image
             src="/logo-mark.png"
             alt="LearnAI"
@@ -44,45 +29,91 @@ export default function TeamPage() {
             height={56}
             className="mx-auto mb-6 rounded-xl bg-white"
           />
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Meet the Team</h1>
-          <p className="text-lg text-blue-100 max-w-xl mx-auto">
-            A small, student-led team in Forsyth County making AI feel approachable. We&apos;re just getting started.
+          <h1
+            className="text-4xl md:text-5xl font-bold mb-4"
+            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+          >
+            Meet the Team
+          </h1>
+          <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--muted)" }}>
+            A student-led team in Forsyth County making AI feel approachable.
+            We&apos;re just getting started.
           </p>
         </div>
       </section>
 
-      {/* Team Grid */}
-      <section className="py-20 bg-white dark:bg-gray-950">
+      {/* Founders */}
+      <section className="py-20" style={{ background: "var(--bg-alt)" }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {teamMembers.map((member) => (
+          <div className="text-center mb-12">
+            <div className="section-label mb-3">Founders</div>
+            <h2
+              className="text-3xl md:text-4xl font-bold"
+              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+            >
+              The people behind <span className="brand-gradient-text">LearnAI</span>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+            {founders.map((member) => (
+              <div key={member.name} className="brand-card p-8 text-center">
+                <TeamAvatar name={member.name} image={member.image} />
+                <h3
+                  className="text-lg font-bold mb-1"
+                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+                >
+                  {member.name}
+                </h3>
+                <p
+                  className="text-xs font-semibold uppercase tracking-wider mb-4"
+                  style={{ color: "var(--brand-purple)" }}
+                >
+                  {member.role}
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {member.bio}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Open roles */}
+      <section className="py-20" style={{ background: "var(--background)" }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="section-label mb-3">Hiring</div>
+            <h2
+              className="text-3xl font-bold"
+              style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+            >
+              Roles we&apos;re looking to fill
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+            {openRoles.map((member) => (
               <div
-                key={member.name}
-                className={`bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 text-center border transition-shadow hover:shadow-md ${
-                  member.name === "Open Position"
-                    ? "border-dashed border-gray-300 dark:border-gray-700"
-                    : "border-gray-100 dark:border-gray-800"
-                }`}
+                key={member.role}
+                className="rounded-2xl p-8 text-center border border-dashed"
+                style={{ borderColor: "var(--border-strong)", background: "rgba(139,114,255,0.03)" }}
               >
-                <Avatar name={member.name} />
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">{member.name}</h3>
-                <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-3">{member.role}</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-5">{member.bio}</p>
-                <div className="flex justify-center gap-3">
-                  {member.linkedin ? (
-                    <a href={member.linkedin} className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-blue-950 transition-colors">
-                      <ExternalLink className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    </a>
-                  ) : (
-                    <Link
-                      href="/join"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 text-sm font-medium hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors"
-                    >
-                      <Mail className="w-4 h-4" />
-                      Apply
-                    </Link>
-                  )}
-                </div>
+                <TeamAvatar name={member.name} image={member.image} />
+                <h3
+                  className="text-lg font-bold mb-3"
+                  style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+                >
+                  {member.role}
+                </h3>
+                <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--muted)" }}>
+                  {member.bio}
+                </p>
+                <Link href="/join" className="btn-ghost text-sm py-2.5 px-5">
+                  <Mail className="w-4 h-4" />
+                  Apply
+                </Link>
               </div>
             ))}
           </div>
@@ -90,23 +121,27 @@ export default function TeamPage() {
       </section>
 
       {/* Join CTA */}
-      <section className="py-16 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Want to join us?</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-xl mx-auto">
-            We&apos;re always looking for volunteers, educators, and community members in Forsyth County. Check the open roles or send us a note.
+      <section className="py-20 relative overflow-hidden" style={{ background: "var(--bg-alt)" }}>
+        <div
+          className="brand-glow w-[400px] h-[400px] -bottom-32 left-1/2 -translate-x-1/2 opacity-20"
+          style={{ background: "var(--brand-purple)" }}
+        />
+        <div className="relative max-w-2xl mx-auto px-4 text-center">
+          <h2
+            className="text-3xl font-bold mb-4"
+            style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
+          >
+            Want to join us?
+          </h2>
+          <p className="mb-8" style={{ color: "var(--muted)" }}>
+            We&apos;re always looking for volunteers, educators, and community members
+            in Forsyth County.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/join"
-              className="px-6 py-3 brand-gradient-bg text-white font-semibold rounded-xl hover:opacity-90 transition-opacity"
-            >
-              See open roles
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/join" className="btn-primary">
+              See open roles <ArrowRight className="w-4 h-4" />
             </Link>
-            <a
-              href="mailto:learnai.forsyth@gmail.com"
-              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-semibold rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            >
+            <a href={`mailto:${socials.email}`} className="btn-ghost">
               Email us
             </a>
           </div>

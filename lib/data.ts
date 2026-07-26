@@ -55,10 +55,24 @@ export const services = [
 export const teamMembers = [
   {
     name: "Vihaan Krishna",
-    role: "Founder",
+    role: "Co-Founder",
     bio: "Student in Forsyth County working to make AI feel approachable for everyone — students, teachers, and businesses.",
-    image: null,
-    linkedin: "#",
+    image: "/team/vihaan-krishna.jpg",
+    linkedin: null,
+  },
+  {
+    name: "Shreyas Boddani",
+    role: "Co-Founder",
+    bio: "Student in Forsyth County helping build LearnAI's programs and bring practical AI education to the community.",
+    image: "/team/shreyas-boddani.jpg",
+    linkedin: null,
+  },
+  {
+    name: "Naresh Rajesh",
+    role: "Co-Founder",
+    bio: "Student in Forsyth County helping build LearnAI's programs and bring practical AI education to the community.",
+    image: "/team/naresh-rajesh.jpg",
+    linkedin: null,
   },
   {
     name: "Open Position",
