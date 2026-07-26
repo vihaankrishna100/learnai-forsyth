@@ -62,7 +62,12 @@ export function Navbar() {
         </div>
       </nav>
 
-      <div id="mobile-navigation" className={`mobile-nav ${open ? "is-open" : ""}`}>
+      <div
+        id="mobile-navigation"
+        className={`mobile-nav ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+        inert={!open}
+      >
         {[{ href: "/", label: "Home" }, ...navLinks].map(
           (link, index) => (
             <Link key={`${link.href}-${index}`} href={link.href}>

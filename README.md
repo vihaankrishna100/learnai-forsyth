@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LearnAI
 
-## Getting Started
+LearnAI is a student-led initiative making practical AI education feel clear, welcoming, and useful for people across Forsyth County, Georgia. The site shares the team's mission, learning roadmap, community build work, events, ideas, and ways to get involved.
 
-First, run the development server:
+## Local development
+
+Use Node.js 24 and npm. The repository includes both an `engines` declaration and `.nvmrc` so local development and Vercel builds use the same runtime.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No environment variables are currently required. Public contact and social links live in `lib/data.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Validation
 
-## Learn More
+Run both checks before deploying:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run typecheck
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To test the production server locally after a build:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+## Deploying to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Import this GitHub repository into Vercel and keep the detected Next.js defaults:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Framework preset: Next.js
+- Root directory: repository root
+- Install command: `npm ci`
+- Build command: `npm run build`
+- Output directory: Next.js default
+- Node.js version: 24.x
+
+The canonical production URL is currently `https://learnai-forsyth.vercel.app`. If a custom domain replaces it, update `SITE_URL` in `lib/site.ts` so canonical metadata, `robots.txt`, and `sitemap.xml` stay consistent.

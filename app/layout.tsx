@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { PageLoadMotion } from "@/components/PageLoadMotion";
+import { SITE_URL } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -19,7 +20,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://learnai-forsyth.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "LearnAI Forsyth | AI belongs to everyone",
     template: "%s | LearnAI Forsyth",
@@ -31,6 +32,8 @@ export const metadata: Metadata = {
     description:
       "Learn it. Build it. Pass it on. Free, practical AI education made in Forsyth County.",
     images: ["/brand/learn-ai-hero.png"],
+    siteName: "LearnAI",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
