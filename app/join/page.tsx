@@ -15,6 +15,7 @@ export default function JoinPage() {
   return (
     <>
       <PageHero
+        variant="invitation"
         eyebrow="Join LearnAI"
         title={<>Bring what you know.<br /><span>Learn the rest with us.</span></>}
         description="You do not need an AI degree, a polished portfolio, or the loudest voice in the room. You need care, follow-through, and a reason this mission matters to you."

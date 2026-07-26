@@ -15,6 +15,7 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
+        variant="editorial"
         eyebrow="Ideas from LearnAI"
         title={<>Writing for people<br /><span>with better things to do.</span></>}
         description="Useful notes on AI, classrooms, local work, and learning—without pretending every new tool changes civilization before lunch."

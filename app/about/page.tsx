@@ -16,6 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        variant="story"
         eyebrow="Our story"
         title={<>Technology moves fast.<br /><span>People deserve a way in.</span></>}
         description="LearnAI started with a simple frustration: the tools shaping our future were becoming more powerful, while learning how to use them still felt expensive, intimidating, or vague."
@@ -98,6 +99,7 @@ export default function AboutPage() {
       </section>
 
       <PageCTA
+        variant="story"
         eyebrow="The next chapter needs more people"
         title={<>LearnAI is still becoming.<br />Help shape what comes next.</>}
         description="Teach a session, bring us to your school, offer a project, or simply come learn with us."

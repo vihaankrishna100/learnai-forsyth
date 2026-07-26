@@ -6,14 +6,16 @@ export function PageHero({
   title,
   description,
   children,
+  variant = "default",
 }: {
   eyebrow: string;
   title: React.ReactNode;
   description: string;
   children?: React.ReactNode;
+  variant?: "default" | "story" | "blueprint" | "course" | "poster" | "broadcast" | "editorial" | "people" | "invitation";
 }) {
   return (
-    <section className="inner-hero">
+    <section className={`inner-hero inner-hero-${variant}`}>
       <div className="inner-hero-dots" aria-hidden="true" />
       <div className="inner-hero-orbit" aria-hidden="true" />
       <div className="inner-shell inner-hero-grid">
@@ -54,16 +56,18 @@ export function PageCTA({
   description,
   primary,
   secondary,
+  variant = "default",
 }: {
   eyebrow: string;
   title: React.ReactNode;
   description: string;
   primary: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href: string };
+  variant?: "default" | "story" | "blueprint" | "course" | "poster" | "broadcast" | "people";
 }) {
   const primaryClass = "btn-light";
   return (
-    <section className="inner-page-cta">
+    <section className={`inner-page-cta inner-page-cta-${variant}`}>
       <div className="inner-page-cta-orbit" aria-hidden="true" />
       <div className="inner-page-cta-content">
         <p className="section-kicker">{eyebrow}</p>

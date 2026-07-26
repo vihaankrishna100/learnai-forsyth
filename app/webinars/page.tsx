@@ -15,6 +15,7 @@ export default function WebinarsPage() {
   return (
     <>
       <PageHero
+        variant="broadcast"
         eyebrow="Learn online"
         title={<>Come as you are.<br /><span>Leave with something useful.</span></>}
         description="Short, live sessions for people who want clarity without another three-hour video or a tab full of unexplained acronyms."
@@ -58,6 +59,7 @@ export default function WebinarsPage() {
       </section>
 
       <PageCTA
+        variant="broadcast"
         eyebrow="Next session, straight to your inbox"
         title={<>No spam. Just a note<br />when we are going live.</>}
         description="Tell us what you want to learn and we may turn it into an upcoming session."

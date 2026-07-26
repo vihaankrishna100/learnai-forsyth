@@ -21,6 +21,7 @@ export default function CurriculumPage() {
   return (
     <>
       <PageHero
+        variant="course"
         eyebrow={`${totalModules} free modules · 3 learning paths`}
         title={<>Understand it.<br /><span>Then make it useful.</span></>}
         description="No prerequisites, no performative complexity. Choose the path closest to your world and learn at a pace that still leaves room for questions."
@@ -76,6 +77,7 @@ export default function CurriculumPage() {
       </section>
 
       <PageCTA
+        variant="course"
         eyebrow="Learning is better in a room together"
         title={<>Want to turn a module<br />into a workshop?</>}
         description="Bring LearnAI to your school, library, team, or community space. We will shape the session around the people in the room."

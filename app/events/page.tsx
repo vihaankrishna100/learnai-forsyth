@@ -14,6 +14,7 @@ export default function EventsPage() {
   return (
     <>
       <PageHero
+        variant="poster"
         eyebrow="Learn in the room with us"
         title={<>Questions welcome.<br /><span>Laptops optional.</span></>}
         description="Our events are built for participation, not passive listening. Expect plain language, real examples, and enough space to try things yourself."
@@ -70,6 +71,7 @@ export default function EventsPage() {
       </section>
 
       <PageCTA
+        variant="poster"
         eyebrow="We are planning the next calendar"
         title={<>Be the first to know<br />when a new seat opens.</>}
         description="Send us a quick note and tell us whether you are a student, educator, parent, nonprofit, or simply curious."

@@ -17,6 +17,7 @@ export default function TeamPage() {
   return (
     <>
       <PageHero
+        variant="people"
         eyebrow="The people behind LearnAI"
         title={<>Students first.<br /><span>Founders second.</span></>}
         description="We are learning while we lead, building while we teach, and trying to make something our younger selves would have wanted to join."
@@ -55,7 +56,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <PageCTA eyebrow="A small team can start it" title={<>A community is what<br />makes it last.</>} description="Volunteer, teach, organize, create, or simply help us reach someone who needs a friendlier way into AI." primary={{ label: "Explore open roles", href: "/join" }} secondary={{ label: "Read our story", href: "/about" }} />
+      <PageCTA variant="people" eyebrow="A small team can start it" title={<>A community is what<br />makes it last.</>} description="Volunteer, teach, organize, create, or simply help us reach someone who needs a friendlier way into AI." primary={{ label: "Explore open roles", href: "/join" }} secondary={{ label: "Read our story", href: "/about" }} />
     </>
   );
 }

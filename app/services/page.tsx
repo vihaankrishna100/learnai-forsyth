@@ -16,6 +16,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        variant="blueprint"
         eyebrow="Community builds"
         title={<>Useful AI.<br /><span>Built with you, not at you.</span></>}
         description="Our student team turns real local problems into thoughtful tools—then makes sure the people using them feel confident owning what comes next."
@@ -83,6 +84,7 @@ export default function ServicesPage() {
       </section>
 
       <PageCTA
+        variant="blueprint"
         eyebrow="No polished brief required"
         title={<>Start with the messy version<br />of the problem.</>}
         description="A 30-minute conversation is enough to find out whether AI belongs in the solution. We will tell you honestly if it does not."
