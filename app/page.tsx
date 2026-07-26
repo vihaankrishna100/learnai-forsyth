@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { blogPosts, events, pillars, services, socials } from "@/lib/data";
 import { InstagramIcon } from "@/components/InstagramIcon";
+import { HeroMark } from "@/components/HeroMark";
 
 /*  Animation helpers  */
 
@@ -110,6 +111,18 @@ export default function Home() {
           style={{ background: "var(--brand-pink)" }}
         />
 
+        {/* Oversized brand mark, cropped by the viewport edge */}
+        <HeroMark
+          className="
+            pointer-events-none select-none absolute
+            hidden md:block
+            w-[560px] lg:w-[680px] xl:w-[780px]
+            -right-[9rem] lg:-right-[11rem] xl:-right-[13rem]
+            top-1/2 -translate-y-1/2
+            opacity-[0.17]
+          "
+        />
+
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24 md:pt-40 md:pb-32">
           <HeroFadeUp delay={0.05}>
             <div className="badge mb-7">
@@ -154,25 +167,16 @@ export default function Home() {
           </HeroFadeUp>
 
           <HeroFadeUp delay={0.44}>
-            <div className="flex flex-wrap gap-3 mt-14">
-              {[
-                { icon: "✦", label: "100% free education" },
-                { icon: "🛠", label: "Free builds for nonprofits" },
-                { icon: "📍", label: "Forsyth County, GA" },
-              ].map(({ icon, label }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
-                  style={{
-                    background: "rgba(139,114,255,0.07)",
-                    border: "1px solid var(--border)",
-                    color: "var(--foreground)",
-                  }}
-                >
-                  <span>{icon}</span> {label}
-                </div>
-              ))}
-            </div>
+            <p
+              className="mt-14 text-sm max-w-lg leading-relaxed border-l-2 pl-4"
+              style={{ borderColor: "var(--brand-purple)", color: "var(--muted)" }}
+            >
+              Run a nonprofit in Forsyth County?{" "}
+              <span style={{ color: "var(--foreground)" }}>
+                We&apos;ll build your chatbot, dashboard, or automation for free.
+              </span>{" "}
+              Students get real experience; you get a real tool.
+            </p>
           </HeroFadeUp>
         </div>
       </section>

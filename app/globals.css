@@ -229,3 +229,20 @@ a:focus-visible, button:focus-visible {
 .ig-gradient {
   background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 }
+
+/* ── Hero mark motion ── */
+@keyframes hero-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes hero-twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50%      { opacity: 1;    transform: scale(1.12); }
+}
+
+.hero-mark-orbit   { animation: hero-orbit 44s linear infinite; }
+.hero-mark-sparkle { animation: hero-twinkle 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark-orbit,
+  .hero-mark-sparkle { animation: none; }
+}
