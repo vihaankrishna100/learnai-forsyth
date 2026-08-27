@@ -72,6 +72,20 @@ const paths = [
 const pillarIcons = [GraduationCap, School, BriefcaseBusiness, Users];
 const serviceIcons = [Bot, BarChart3, FileText];
 
+// Real orgs we built and staff-tested prototypes for — same names already public on /services.
+// Marks come from each org's own site; the strip renders them monochrome (see .hero-marquee-row img).
+const heroOrgLogos: Record<string, { src: string; width: number; height: number } | null> = {
+  "the-place": { src: "/partners/the-place.webp", width: 399, height: 71 },
+  "bald-ridge-lodge": { src: "/partners/bald-ridge-lodge.webp", width: 381, height: 152 },
+  "mentor-me": { src: "/partners/mentor-me-north-georgia.png", width: 394, height: 127 },
+};
+const heroOrgs = services.map((service) => ({
+  id: service.id,
+  name: service.title,
+  logo: heroOrgLogos[service.id] ?? null,
+}));
+const heroOrgSet = [...heroOrgs, ...heroOrgs];
+
 export default function Home() {
   const founders = teamMembers.filter((member) => member.image).slice(0, 3);
 
@@ -110,8 +124,8 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
-              Beginner-friendly AI education on social media today, with our first
-              community workshop planned for the next few months. No hype. No gatekeeping.
+              We teach our community how to actually use AI — in plain English, for free.
+              Lessons are live now, and our first workshop lands in the months ahead.
             </motion.p>
 
             <motion.div
@@ -121,10 +135,10 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.28 }}
             >
               <a href={socials.instagram} target="_blank" rel="noopener noreferrer" className="btn-primary btn-large">
-                Learn with us now <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Start learning — it’s free <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
-              <Link href="/about" className="btn-text">
-                Why we exist <span aria-hidden="true">↗</span>
+              <Link href="/join" className="btn-text">
+                Get involved <span aria-hidden="true">↗</span>
               </Link>
             </motion.div>
 
@@ -146,8 +160,8 @@ export default function Home() {
                 ))}
               </div>
               <p>
-                <strong>Made by students.</strong>
-                <span>Built for the whole community.</span>
+                <strong>Built by three Forsyth County students.</strong>
+                <span>Teaching what we wish someone had taught us.</span>
               </p>
             </motion.div>
           </div>
@@ -166,7 +180,7 @@ export default function Home() {
             <div className="brand-center">
               <div className="brand-center-glow" aria-hidden="true" />
               <Image src="/logo-mark.png" alt="LearnAI" width={190} height={190} priority />
-              <span>Learn boldly.</span>
+              <span>LearnAI</span>
             </div>
 
             <div className="floating-card lesson-card">
@@ -210,6 +224,37 @@ export default function Home() {
           <span>Real-world projects</span>
           <span>People before platforms</span>
           <span>Forsyth County, GA</span>
+        </div>
+
+        <div className="hero-marquee">
+          <p className="hero-marquee-label">
+            Prototypes built and staff-tested with local organizations
+          </p>
+          <div className="hero-marquee-track">
+            <div className="hero-marquee-row">
+              {[...heroOrgSet, ...heroOrgSet].map((org, index) => {
+                const isClone = index >= heroOrgSet.length;
+                return (
+                  <span
+                    key={`${org.id}-${index}`}
+                    className={`logo-${org.id}${isClone ? " is-clone" : ""}`}
+                    aria-hidden={isClone || undefined}
+                  >
+                    {org.logo ? (
+                      <Image
+                        src={org.logo.src}
+                        alt={org.name}
+                        width={org.logo.width}
+                        height={org.logo.height}
+                      />
+                    ) : (
+                      org.name
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
