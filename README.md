@@ -1,6 +1,6 @@
 # LearnAI
 
-LearnAI is a student-led initiative making practical AI education feel clear, welcoming, and useful for people across Forsyth County, Georgia. The site shares the team's mission, learning roadmap, community build work, events, ideas, and ways to get involved.
+LearnAI is a student-led initiative making practical AI education feel clear, welcoming, and useful for people across Forsyth County, Georgia. The site shares the team, their mission, learning roadmap, community build work, events, ideas, and ways to get involved.
 
 ## Local development
 
