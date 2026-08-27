@@ -6,49 +6,34 @@ export const socials = {
 
 export const services = [
   {
-    id: "chatbots",
-    title: "Custom AI Chatbots",
-    tagline: "Answer questions 24/7",
-    description:
-      "A chatbot trained on your business or nonprofit — your FAQs, your services, your voice. Embedded on your website or shared as a link, so customers and community members get answers instantly.",
-    deliverables: ["Trained on your docs & FAQs", "Embedded on your site or standalone", "Handoff guide + tune-ups"],
+    id: "the-place",
+    title: "The Place",
+    tagline: "Custom FAQ chatbot prototype",
+    description: "The Place needed a clearer way to share answers drawn from its own materials. We built a custom AI chatbot prototype using organization-approved information and documents provided by staff.",
+    deliverables: ["Staff-tested prototype", "Feedback collected from The Place", "Future integration and maintenance discussed"],
+    technology: "Custom AI assistant built around organization-approved information",
+    status: "Tested prototype - not yet confirmed as deployed",
     featured: true,
   },
   {
-    id: "dashboards",
-    title: "Dashboards & Analytics",
-    tagline: "Your numbers, one screen",
-    description:
-      "Sales, donations, volunteers, inventory — pulled out of spreadsheets and into a live dashboard your whole team can read at a glance.",
-    deliverables: ["Connects to your sheets & tools", "Live charts and KPIs", "Works on phone and desktop"],
-    featured: false,
+    id: "bald-ridge-lodge",
+    title: "Bald Ridge Lodge",
+    tagline: "Staff-tested AI assistant prototype",
+    description: "Bald Ridge Lodge needed an assistant tailored to its organizational needs and reference materials, including RBWO standards. Executive Director Angela Dikes tested the prototype and liked the results.",
+    deliverables: ["Built from organizational reference materials", "Tested by the Executive Director", "Login-delay feedback addressed"],
+    technology: "Custom AI assistant using organizational reference materials and RBWO standards",
+    status: "Tested prototype - deployment not confirmed",
+    featured: true,
   },
   {
-    id: "resume-builder",
-    title: "AI Resume Builder",
-    tagline: "Career tools that scale",
-    description:
-      "An AI-powered resume and cover-letter builder for workforce programs, career centers, and student groups — help more people apply with less staff time.",
-    deliverables: ["Guided resume drafting", "Tailors to each job posting", "Built for program cohorts"],
-    featured: false,
-  },
-  {
-    id: "automation",
-    title: "Workflow Automation",
-    tagline: "Stop doing it by hand",
-    description:
-      "Intake forms that route themselves, email follow-ups that send themselves, monthly reports that write themselves. We automate the busywork.",
-    deliverables: ["Form & email automation", "Auto-generated reports", "Connects the tools you already use"],
-    featured: false,
-  },
-  {
-    id: "training",
-    title: "Planned Team AI Training",
-    tagline: "A future workshop format",
-    description:
-      "A hands-on workshop format we hope to offer after our first community pilot, shaped around useful tools and safe use.",
-    deliverables: ["Planned around your industry", "Practical use cases", "Safe-use guidance"],
-    featured: false,
+    id: "mentor-me",
+    title: "Mentor Me North Georgia",
+    tagline: "Website-ready assistant",
+    description: "Mentor Me needed an assistant prepared for its existing website. We built the MentorMe Assistant with Mentor Me-approved information, and its developer is reviewing the planned HTML-site integration.",
+    deliverables: ["Built with Next.js, Vercel, and Google Gemini", "Prepared for the existing HTML website", "Developer integration review in progress"],
+    technology: "Next.js, Vercel, Google Gemini, and Mentor Me-approved information",
+    status: "Ready for integration - deployment not yet confirmed",
+    featured: true,
   },
 ] as const;
 

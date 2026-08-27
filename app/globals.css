@@ -26,28 +26,28 @@
 }
 
 .dark {
-  --background: #060916;
-  --foreground: #f5f3ff;
-  --bg-alt: #0a0e20;
-  --bg-surf: #10152b;
-  --card: rgba(17, 22, 46, 0.84);
-  --card-solid: #11162e;
-  --card-hov: #161d3c;
-  --muted: #a2a8c2;
-  --muted-soft: #777e9d;
-  --border: rgba(143, 135, 255, 0.16);
-  --border-strong: rgba(143, 135, 255, 0.42);
-  --brand-navy: #eff2ff;
-  --brand-purple: #9a7dff;
-  --brand-pink: #d36cff;
-  --brand-blue: #39adff;
-  --brand-cyan: #39d6e6;
-  --brand-green: #54d6a3;
-  --brand-gradient: linear-gradient(120deg, #19a8ff 0%, #7167ff 48%, #c84bff 100%);
-  --brand-gradient-soft: linear-gradient(135deg, rgba(25, 168, 255, 0.13), rgba(200, 75, 255, 0.12));
-  --nav-bg: #060916;
-  --shadow-sm: 0 12px 38px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 38px 95px rgba(0, 0, 0, 0.38);
+  --background: #22272e;
+  --foreground: #e6edf3;
+  --bg-alt: #2d333b;
+  --bg-surf: #373e47;
+  --card: rgba(45, 51, 59, 0.93);
+  --card-solid: #2d333b;
+  --card-hov: #373e47;
+  --muted: #adbac7;
+  --muted-soft: #768390;
+  --border: #444c56;
+  --border-strong: #58a6ff;
+  --brand-navy: #f5f4fb;
+  --brand-purple: #b09aff;
+  --brand-pink: #e092ff;
+  --brand-blue: #73c4ff;
+  --brand-cyan: #72dce5;
+  --brand-green: #77d6a8;
+  --brand-gradient: linear-gradient(120deg, #64beff 0%, #8d80ff 48%, #cb8cf1 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(100, 190, 255, 0.12), rgba(203, 140, 241, 0.1));
+  --nav-bg: rgba(34, 39, 46, 0.94);
+  --shadow-sm: 0 8px 24px rgba(28, 33, 39, 0.2);
+  --shadow-lg: 0 22px 52px rgba(28, 33, 39, 0.3);
 }
 
 @theme inline {
@@ -275,6 +275,8 @@ a:focus-visible, button:focus-visible {
 
 /* Homepage hero */
 .home-hero {
+  --hero-surface: #ffffff;
+  --hero-line: rgba(18, 32, 92, 0.1);
   position: relative;
   overflow: hidden;
   padding: 5.4rem 0 0;
@@ -307,7 +309,7 @@ a:focus-visible, button:focus-visible {
 .visual-ring { position: absolute; border: 1px solid color-mix(in srgb, var(--brand-blue) 26%, transparent); border-radius: 50%; transform: rotate(-13deg); }
 .ring-one { width: 500px; height: 365px; left: 8%; top: 17%; }
 .ring-two { width: 390px; height: 510px; left: 19%; top: 5%; border-color: color-mix(in srgb, var(--brand-purple) 20%, transparent); transform: rotate(24deg); }
-.brand-center { position: absolute; left: 33%; top: 26%; z-index: 3; width: 215px; height: 235px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.75); border-radius: 48px 48px 62px 62px; background: rgba(255,255,255,.94); box-shadow: 0 35px 80px rgba(65, 57, 155, 0.2); transform: rotate(-2deg); }
+.brand-center { position: absolute; left: 31%; top: 26%; z-index: 3; width: 215px; height: 235px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.75); border-radius: 48px 48px 62px 62px; background: rgba(255,255,255,.94); box-shadow: 0 35px 80px rgba(65, 57, 155, 0.2); transform: rotate(-2deg); }
 .dark .brand-center { border-color: rgba(255,255,255,.1); background: rgba(17,22,46,.84); }
 .brand-center img { position: relative; z-index: 1; width: 165px; height: 165px; object-fit: cover; border-radius: 35px; }
 .brand-center span { position: relative; z-index: 1; margin-top: 0.2rem; color: var(--foreground); font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.03em; }
@@ -319,7 +321,7 @@ a:focus-visible, button:focus-visible {
 .lesson-card > p { margin: 0.9rem 0; color: var(--foreground); font-family: var(--font-display); font-size: 1rem; font-weight: 750; }
 .prompt-chips { display: flex; gap: 0.35rem; }
 .prompt-chips span { padding: 0.25rem 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--brand-purple) 10%, transparent); color: var(--brand-purple); font-size: 0.56rem; font-weight: 750; }
-.progress-card { width: 285px; right: -2%; top: 50%; padding: 1.15rem 1.25rem; border-radius: 24px; transform: rotate(4deg); }
+.progress-card { width: 285px; right: -5%; top: 50%; padding: 1.15rem 1.25rem; border-radius: 24px; transform: rotate(4deg); }
 .progress-head strong { color: var(--brand-purple); font-size: 0.8rem; }
 .progress-track { height: 6px; margin: 0.75rem 0 0.9rem; border-radius: 10px; background: var(--bg-surf); overflow: hidden; }
 .progress-track span { display: block; width: 72%; height: 100%; border-radius: inherit; background: var(--brand-gradient); }
@@ -340,6 +342,44 @@ a:focus-visible, button:focus-visible {
 .hero-values { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); width: min(1180px, calc(100% - 40px)); margin: 0 auto; border-top: 1px solid var(--border); }
 .hero-values span { padding: 1.1rem 1.2rem; border-right: 1px solid var(--border); color: var(--muted); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-align: center; text-transform: uppercase; }
 .hero-values span:last-child { border-right: 0; }
+.dark .home-hero { --hero-surface: #262c35; --hero-line: rgba(255, 255, 255, 0.1); }
+.brand-center { animation: brand-center-float 6s ease-in-out infinite; }
+.lesson-card { animation: lesson-float 5.6s ease-in-out infinite; }
+.progress-card { animation: progress-float 6.3s ease-in-out .5s infinite; }
+.floating-note { animation: note-float 5.2s ease-in-out 1s infinite; }
+@keyframes brand-center-float { 0%,100%{transform:rotate(-2deg) translateY(0)} 50%{transform:rotate(-1deg) translateY(-10px)} }
+@keyframes lesson-float { 0%,100%{transform:rotate(-5deg) translateY(0)} 50%{transform:rotate(-3deg) translateY(-8px)} }
+@keyframes progress-float { 0%,100%{transform:rotate(4deg) translateY(0)} 50%{transform:rotate(2deg) translateY(-9px)} }
+@keyframes note-float { 0%,100%{transform:rotate(3deg) translateY(0)} 50%{transform:rotate(4deg) translateY(-6px)} }
+
+/* --- Local-organization marquee --- */
+.hero-marquee { position: relative; z-index: 2; width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 2.4rem 0 3.5rem; }
+.hero-marquee-label { margin: 0 0 1.6rem; color: var(--muted-soft); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; }
+.hero-marquee-track { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent); }
+.hero-marquee-row { display: flex; width: max-content; animation: hero-marquee 38s linear infinite; }
+.hero-marquee-track:hover .hero-marquee-row { animation-play-state: paused; }
+/* Fixed slot per mark, not padding around it: the three lockups differ wildly in width, and only a
+   fixed slot keeps the scroll rhythm even instead of lumpy. */
+.hero-marquee-row span { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 250px; height: 82px; color: var(--foreground); font-family: var(--font-display); font-size: 1.4rem; font-weight: 750; letter-spacing: -0.04em; white-space: nowrap; opacity: 0.5; transition: opacity 0.3s ease; }
+.hero-marquee-row span:hover { opacity: 0.85; }
+/* Each org publishes its mark in a different palette — one of them white-on-transparent — so the
+   strip flattens all three to a single ink and balances them by optical height, not pixel height:
+   The Place is a one-line lockup, Bald Ridge stacks three lines and needs far more room to match. */
+.hero-marquee-row img { width: auto; height: auto; max-width: 200px; max-height: var(--logo-h, 38px); object-fit: contain; filter: brightness(0); }
+.dark .hero-marquee-row img { filter: brightness(0) invert(1); }
+.hero-marquee-row .logo-bald-ridge-lodge { --logo-h: 58px; }
+.hero-marquee-row .logo-mentor-me { --logo-h: 52px; }
+@keyframes hero-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-row { width: 100%; flex-wrap: wrap; justify-content: center; animation: none !important; }
+  .hero-marquee-row .is-clone { display: none; }
+  .hero-marquee-track { mask-image: none; }
+}
+
+/* Keep dark mode warm and readable rather than near-black; retain brand surfaces for CTA contrast. */
+/* The closing CTA on every page keeps its designed colour in dark mode — the blue/purple default
+   and the orange story + people variants alike. These are meant to be the one saturated block on
+   the page; flattening them to grey took the brand out of the bottom of every route. */
 
 /* Homepage sections */
 .section-shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
@@ -468,10 +508,6 @@ a:focus-visible, button:focus-visible {
 :where(a, button):hover > svg:last-child { transform: translateX(3px); }
 .theme-toggle:hover > svg:last-child, .nav-menu-button:hover > svg:last-child { transform: rotate(8deg) scale(1.08); }
 
-.brand-center { animation: brand-center-float 6s ease-in-out infinite; }
-.lesson-card { animation: lesson-float 5.6s ease-in-out infinite; }
-.progress-card { animation: progress-float 6.3s ease-in-out .5s infinite; }
-.floating-note { animation: note-float 5.2s ease-in-out 1s infinite; }
 .inner-hero-orbit, .closing-orbit, .inner-page-cta-orbit { animation: ambient-orbit 28s linear infinite; }
 .player-wave span { animation: sound-wave 1.2s ease-in-out infinite alternate; transform-origin:center; }
 .player-wave span:nth-child(2){animation-delay:-.8s}.player-wave span:nth-child(3){animation-delay:-.4s}.player-wave span:nth-child(4){animation-delay:-1s}.player-wave span:nth-child(5){animation-delay:-.6s}.player-wave span:nth-child(6){animation-delay:-.2s}
@@ -488,10 +524,6 @@ a:focus-visible, button:focus-visible {
 .service-editorial-card,.belief-card,.event-format-grid article,.online-promise-grid article,.join-fit-grid article,.team-open-grid article { transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,border-color .35s ease,background-color .42s ease; }
 .service-editorial-card:hover,.belief-card:hover,.event-format-grid article:hover,.online-promise-grid article:hover,.join-fit-grid article:hover,.team-open-grid article:hover { transform:translateY(-6px); border-color:var(--border-strong); box-shadow:var(--shadow-lg); }
 
-@keyframes brand-center-float { 0%,100%{transform:rotate(-2deg) translateY(0)} 50%{transform:rotate(-1deg) translateY(-10px)} }
-@keyframes lesson-float { 0%,100%{transform:rotate(-5deg) translateY(0)} 50%{transform:rotate(-3deg) translateY(-8px)} }
-@keyframes progress-float { 0%,100%{transform:rotate(4deg) translateY(0)} 50%{transform:rotate(2deg) translateY(-9px)} }
-@keyframes note-float { 0%,100%{transform:rotate(3deg) translateY(0)} 50%{transform:rotate(4deg) translateY(-6px)} }
 @keyframes ambient-orbit { to { rotate:360deg; } }
 @keyframes sound-wave { from{transform:scaleY(.55);opacity:.35} to{transform:scaleY(1.08);opacity:.75} }
 
@@ -750,6 +782,8 @@ a:focus-visible, button:focus-visible {
 .service-editorial-card > a { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; margin-top: 1.3rem; color: var(--foreground); font-size: .72rem; font-weight: 800; }
 .service-editorial-card > a:hover { color: var(--brand-purple); }
 .service-editorial-card > a svg { width: 15px; }
+.service-project-meta, .service-project-status { margin: .85rem 0 0 !important; color: var(--muted) !important; font-size: .72rem !important; line-height: 1.55 !important; }
+.service-project-status { color: var(--brand-purple) !important; }
 .service-process-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 7rem; }
 .service-process-list { border-top: 1px solid var(--border); }
 .service-process-list article { display: grid; grid-template-columns: 45px 50px 1fr; align-items: start; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
@@ -931,9 +965,7 @@ a:focus-visible, button:focus-visible {
   .mobile-nav > a:not(.mobile-join) { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); color: var(--foreground); font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
   .mobile-nav > a span { color: var(--muted-soft); font-family: var(--font-jakarta); font-size: 0.6rem; }
   .mobile-join { margin-top: 1rem; }
-  .hero-shell { grid-template-columns: 1fr; gap: 0; }
-  .hero-copy { max-width: 720px; padding-bottom: 1rem; }
-  .hero-visual { width: min(680px, 100%); margin: 0 auto; }
+  .hero-shell { padding: 5rem 0 3.5rem; }
   .manifesto-heading { grid-template-columns: 1fr; gap: 1.5rem; }
   .manifesto-heading .section-kicker { grid-column: 1; }
   .human-grid { grid-template-columns: 1fr; gap: 4rem; }
@@ -1028,7 +1060,7 @@ a:focus-visible, button:focus-visible {
   .mobile-nav { top: 66px; }
   .nav-live-wordmark { font-size: .98rem; }
   .home-hero { padding-top: 3.8rem; }
-  .hero-shell, .hero-values, .section-shell, .footer-shell { width: min(100% - 28px, 1180px); }
+  .hero-shell, .hero-values, .hero-marquee, .section-shell, .footer-shell { width: min(100% - 28px, 1180px); }
   .hero-copy { padding-bottom: 0; }
   .hero-copy h1 { font-size: clamp(3.25rem, 15.5vw, 5.2rem); }
   .hero-intro { font-size: 0.96rem; }
@@ -1045,6 +1077,9 @@ a:focus-visible, button:focus-visible {
   .hero-values { grid-template-columns: 1fr 1fr; }
   .hero-values span { border-bottom: 1px solid var(--border); }
   .hero-values span:nth-child(2) { border-right: 0; }
+  .hero-marquee { padding-bottom: 2.5rem; }
+  .hero-marquee-row span { width: 175px; height: 64px; font-size: 1.15rem; }
+  .hero-marquee-row img { max-width: 145px; max-height: calc(var(--logo-h, 36px) * 0.78); }
   .manifesto-section, .human-section, .people-section, .build-section { padding: 5.5rem 0; }
   .manifesto-heading { margin-bottom: 2.5rem; }
   .manifesto-heading h2, .human-copy h2, .split-heading h2, .build-heading h2 { font-size: clamp(2.35rem, 10vw, 3.6rem); }
@@ -1085,7 +1120,7 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 430px) {
   .theme-toggle, .nav-menu-button { width: 38px; height: 38px; }
   .hero-eyebrow { font-size: 0.59rem; }
-  .hero-visual { min-height: 450px; transform: scale(.82); width: 118%; margin-left: -9%; margin-bottom: -70px; }
+  .hero-visual { min-height: 450px; transform: scale(.82); transform-origin: center top; margin-bottom: -55px; }
   .hero-values span { padding-inline: 0.5rem; font-size: 0.58rem; }
   .proof-faces img { width: 34px; height: 34px; }
   .path-card { padding-inline: 1.4rem; }
